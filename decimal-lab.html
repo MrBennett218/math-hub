@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decimal Lab</title>
-<meta name="claude:search" content="Decimal practice games for Grades 4, 5 and 6: shaded grids, counting on, digit value, comparing, renaming, rounding, estimating, adding and subtracting. Pick a grade and a game, answer, and get instant feedback.">
+<meta name="claude:search" content="Decimal practice games for Grades 4, 5 and 6: shaded grids, counting on, digit value, comparing, renaming, rounding, estimating, adding, subtracting, multiplying and dividing. Pick a grade and a game, answer, and get instant feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -99,6 +99,8 @@ svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
       <button class="tab" role="tab" data-game="estimate" id="t-estimate">Estimate it</button>
       <button class="tab" role="tab" data-game="add" id="t-add">Add and subtract</button>
       <button class="tab" role="tab" data-game="missing" id="t-missing">Missing number</button>
+      <button class="tab" role="tab" data-game="tens" id="t-tens">Times it</button>
+      <button class="tab" role="tab" data-game="share" id="t-share">Undo and divide</button>
     </div>
   </div>
 </header>
@@ -107,7 +109,7 @@ svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
 <script>
 (function () {
 "use strict";
-var GAMES = ["grid", "count", "value", "compare", "rename", "round", "estimate", "add", "missing"];
+var GAMES = ["grid", "count", "value", "compare", "rename", "round", "estimate", "add", "missing", "tens", "share"];
 var state = { grade: 5, game: "grid", score: {} };
 function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -282,7 +284,45 @@ function gameMissing(root) {
   numberGame(root, "missing", "Missing number", "Undo it. Add to undo subtracting. Subtract to undo adding.", ["What number is missing? ", el("b", { text: Q })], [], kind < 2 ? b : c, how + ".", "Type a number, like 4.5.");
 }
 
-var DRAW = { grid: gameGrid, count: gameCount, value: gameValue, compare: gameCompare, rename: gameRename, round: gameRound, estimate: gameEstimate, add: gameAdd, missing: gameMissing };
+// 10. Times it. Grade 4: 10, 100, 1000 and dividing by 10. Grade 5: 0.1 and 0.01. Grade 6: whole numbers times tenths.
+function moved(n, dir) { return "Each digit moves " + n + " place" + (n > 1 ? "s" : "") + " to the " + dir + ". "; }
+function gameTens(root) {
+  var G = state.grade, n, q, ans, why, how;
+  if (G === 6) {
+    var k = Math.random() < 0.7 ? rnd(2, 9) : pick([11, 12, 13, 14, 15, 22, 25]); n = pick([rnd(2, 12), rnd(2, 9) * 10, rnd(2, 9) * 100, rnd(11, 99), rnd(101, 499)]);
+    ans = n * k * 100; q = n + " \u00d7 " + dec(k * 100, 1);
+    why = n + " \u00d7 " + k + " = " + n * k + ", so that is " + n * k + " tenths, or " + show(ans) + ". ";
+    how = "Multiply as if there is no decimal point. Then think in tenths.";
+  } else {
+    var op = pick(G === 4 ? [[10, 1], [100, 2], [1000, 3], [0.1, -1], [0.1, -1]] : [[0.1, -1], [0.1, -1], [0.01, -2], [0.01, -2], [10, 1]]);
+    n = op[1] === 3 ? rnd(2, 10) : op[1] === 2 ? rnd(2, 99) : pick([rnd(2, 9), rnd(11, 99), rnd(101, 999)]);
+    ans = op[1] > 0 ? n * op[0] * 1000 : op[1] === -1 ? n * 100 : n * 10;
+    q = n + (G === 4 && op[1] < 0 ? " \u00f7 10" : " \u00d7 " + op[0]);
+    why = moved(Math.abs(op[1]), op[1] > 0 ? "left" : "right"); how = "Will the answer be bigger or smaller? How many places do the digits move?";
+  }
+  numberGame(root, "tens", "Times it", how, [el("b", { text: q }), " = ?"], [], ans, why + q + " = " + show(ans) + ".", "Type a number, like 340 or 3.4.");
+}
+
+// 11. Undo and divide. Grades 4 and 5 find the missing number. Grade 6 divides decimals.
+function gameShare(root) {
+  var G = state.grade, a, b, k;
+  if (G === 6) {
+    if (Math.random() < 0.5) {
+      k = rnd(2, 9); do { a = pick([rnd(11, 99) * 100, rnd(101, 999) * 10, rnd(1001, 2499)]); } while (a % 1000 === 0);
+      return numberGame(root, "share", "Share it", "Share the ones first. Trade what is left and keep going.", [el("b", { text: show(a * k) + " \u00f7 " + k }), " = ?"], [], a, "Check: " + show(a) + " \u00d7 " + k + " = " + show(a * k) + ". The answer is " + show(a) + ".", "Type a number, like 1.25.");
+    }
+    k = pick([2, 3, 4, 5, 6, 7, 8, 9, 12, 15]); do { b = pick([rnd(2, 12) * 10, rnd(11, 60) * 10, rnd(2, 9) * 100]); } while (b * k % 10 !== 0 || b * k / 10 > 999);
+    a = b * k / 10;
+    return numberGame(root, "share", "How many groups?", "Multiply both numbers by 10. Then divide.", [el("b", { text: a + " \u00f7 " + dec(k * 100, 1) }), " = ?"], [], b * 1000, a * 10 + " \u00f7 " + k + " = " + b + ". Check: " + b + " \u00d7 " + dec(k * 100, 1) + " = " + a + ".", "Type a number, like 250.");
+  }
+  var n = pick([rnd(11, 99), rnd(101, 899)]), Q, ans, why, small = G === 4 ? [["\u00f7", "10", 100]] : [["\u00d7", "0.1", 100], ["\u00d7", "0.01", 10]], s = pick(small);
+  if (Math.random() < 0.5) { Q = "? " + s[0] + " " + s[1] + " = " + show(n * s[2]); ans = n * 1000; why = "Undo it: " + show(n * s[2]) + " \u00d7 " + (s[2] === 100 ? 10 : 100) + " = " + n; }
+  else if (G === 4) { if (n > 99) n = rnd(11, 99); var t = pick([10, 100]); Q = n + " \u00d7 ? = " + n * t; ans = t * 1000; why = "The digits moved " + (t === 10 ? "one place" : "two places") + " to the left, so it is " + t; }
+  else { Q = n + " \u00d7 ? = " + show(n * s[2]); ans = s[2]; why = "The digits moved " + (s[2] === 100 ? "one place" : "two places") + " to the right, so it is " + s[1]; }
+  numberGame(root, "share", "Undo it", "Find the missing number. Look at how the digits moved.", ["What number is missing? ", el("b", { text: Q })], [], ans, why + ".", "Type a number, like 38 or 0.1.");
+}
+
+var DRAW = { grid: gameGrid, count: gameCount, value: gameValue, compare: gameCompare, rename: gameRename, round: gameRound, estimate: gameEstimate, add: gameAdd, missing: gameMissing, tens: gameTens, share: gameShare };
 var main = document.getElementById("main");
 function render() {
   document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
