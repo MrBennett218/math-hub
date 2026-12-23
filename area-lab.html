@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Area Lab</title>
+<meta name="claude:search" content="Area practice games for Grades 4, 5 and 6: area on a grid, using side lengths, missing sides, units and same area. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><path d="M3 3h18v14h20v14H3z" fill="#2f6fd6" stroke="#1d2a33" stroke-width="2"/><path d="M21 3h20v14" fill="none" stroke="#d9482b" stroke-width="2" stroke-dasharray="4 3"/></svg>Area Lab</h1>
+    <span class="sub">B16 Area · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="grid" id="t-grid">Area on a grid</button>
+      <button class="tab" role="tab" data-game="sides" id="t-sides">Use the sides</button>
+      <button class="tab" role="tab" data-game="missing" id="t-missing">Missing side</button>
+      <button class="tab" role="tab" data-game="units" id="t-units">Units</button>
+      <button class="tab" role="tab" data-game="same" id="t-same">Same area</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-grid. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["grid", "sides", "missing", "units", "same"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).trim().replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a decimal, like 0.25."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+// Drawing helpers. Every shape is drawn to scale, so the picture and the answer always match.
+function svgEl(html, w, h, label) { var d = el("div", { class: "figure" }); d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '" style="max-width:100%;height:auto;display:block">' + html + "</svg>"; return d; }
+function gridShape(cols, rows, pts, label) {
+  var s = Math.min(38, Math.floor(620 / cols)), h = "", i;
+  h += '<polygon data-pts="' + pts.join(" ") + '" points="' + pts.map(function (p) { return p[0] * s + 2 + "," + (p[1] * s + 2); }).join(" ") + '" fill="#cfe0fa"/>';
+  for (i = 0; i <= cols; i++) h += '<line x1="' + (i * s + 2) + '" x2="' + (i * s + 2) + '" y1="2" y2="' + (rows * s + 2) + '" stroke="#9fb0ab"/>';
+  for (i = 0; i <= rows; i++) h += '<line y1="' + (i * s + 2) + '" y2="' + (i * s + 2) + '" x1="2" x2="' + (cols * s + 2) + '" stroke="#9fb0ab"/>';
+  h += '<polygon points="' + pts.map(function (p) { return p[0] * s + 2 + "," + (p[1] * s + 2); }).join(" ") + '" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linejoin="round"/>';
+  return svgEl(h, cols * s + 4, rows * s + 4, label);
+}
+// pts in real lengths; labels: [text, x, y, dx, dy, anchor]
+function labelled(w, h, pts, labels, extra, label) {
+  var k = Math.min(300 / w, 180 / h), ox = 80, oy = 34, f = function (x, y) { return (x * k + ox).toFixed(1) + "," + (y * k + oy).toFixed(1); }, W = w * k + 170, H = h * k + 74;
+  var s = '<polygon points="' + pts.map(function (p) { return f(p[0], p[1]); }).join(" ") + '" fill="#cfe0fa" stroke="#2f6fd6" stroke-width="4" stroke-linejoin="round"/>';
+  (extra || []).forEach(function (e) { s += '<polyline points="' + e.map(function (p) { return f(p[0], p[1]); }).join(" ") + '" fill="none" stroke="#1d2a33" stroke-width="2" stroke-dasharray="6 5"/>'; });
+  labels.forEach(function (l) { s += '<text x="' + (l[1] * k + ox + l[3]).toFixed(1) + '" y="' + (l[2] * k + oy + l[4]).toFixed(1) + '" text-anchor="' + l[5] + '" font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700" font-size="19" fill="#1d2a33">' + l[0] + "</text>"; });
+  return svgEl(s, Math.round(W), Math.round(H), label);
+}
+function rectFig(l, w, u) { return labelled(l, w, [[0, 0], [l, 0], [l, w], [0, w]], [[l + " " + u, l / 2, w, 0, 26, "middle"], [w + " " + u, l, w / 2, 10, 7, "start"]], null, "Rectangle " + l + " " + u + " by " + w + " " + u); }
+function ellFig(w, h, cw, ch, u) { return labelled(w, h, [[0, 0], [w - cw, 0], [w - cw, ch], [w, ch], [w, h], [0, h]], [[w + " " + u, w / 2, h, 0, 26, "middle"], [h + " " + u, 0, h / 2, -10, 7, "end"], [cw + " " + u, w - cw / 2, 0, 0, -10, "middle"], [ch + " " + u, w, ch / 2, 10, 7, "start"]], [[[w - cw, 0], [w, 0], [w, ch]]], "Rectangle " + w + " by " + h + " " + u + " with a " + cw + " by " + ch + " " + u + " corner cut out"); }
+function trapFig(a, b, h, u) { var L = Math.max(a, b), s = L - Math.min(a, b), o = Math.round(s * 0.3 * 10) / 10, big = b >= a, p = big ? [[o, 0], [o + a, 0], [b, h], [0, h]] : [[0, 0], [a, 0], [o + b, h], [o, h]], x = big ? o + a / 2 : o + b / 2; return labelled(L, h, p, [[a + " " + u, big ? o + a / 2 : a / 2, 0, 0, -10, "middle"], [b + " " + u, big ? b / 2 : o + b / 2, h, 0, 26, "middle"], [h + " " + u, x, h / 2, 8, 7, "start"]], [[[x, 0], [x, h]]], "Trapezoid with parallel sides " + a + " " + u + " and " + b + " " + u + " and height " + h + " " + u); }
+function trapNums(maxA, maxH) { var a, b, h; do { a = rnd(2, maxA); b = rnd(2, maxA); h = rnd(2, maxH); } while (a === b || (a + b) * h % 2 !== 0); return [a, b, h]; }
+var NUMHINT = "Type a number, like 24.";
+
+// 1. Area on a grid. Grade 4: rectangles. Grade 5: L-shapes and halves. Grade 6: trapezoids.
+function gameGrid(root) {
+  var G = state.grade, pts, cols, rows, area, why, w, h;
+  if (G === 4) { w = rnd(2, 10); h = rnd(2, 7); pts = [[1, 1], [w + 1, 1], [w + 1, h + 1], [1, h + 1]]; area = w * h; why = h + " rows of " + w + " is " + h + " × " + w + " = " + area + " square units."; }
+  else if (G === 5) {
+    if (Math.random() < 0.55) { w = rnd(4, 9); h = rnd(3, 6); var cw = rnd(1, w - 2), ch = rnd(1, h - 1); pts = [[1, 1], [w - cw + 1, 1], [w - cw + 1, ch + 1], [w + 1, ch + 1], [w + 1, h + 1], [1, h + 1]]; area = w * h - cw * ch; why = "The whole rectangle is " + w + " × " + h + " = " + w * h + ". Take away " + cw + " × " + ch + " = " + cw * ch + ". That leaves " + area + " square units."; }
+    else { do { w = rnd(2, 9); h = rnd(2, 6); } while (w * h % 2 !== 0); pts = pick([[[1, h + 1], [w + 1, h + 1], [w + 1, 1]], [[1, 1], [1, h + 1], [w + 1, h + 1]]]); area = w * h / 2; why = "The triangle is half of a " + w + " by " + h + " rectangle. Half of " + w * h + " is " + area + " square units."; }
+  } else { var t = trapNums(9, 6), a = Math.min(t[0], t[1]), b = Math.max(t[0], t[1]), o = rnd(0, b - a); h = t[2]; w = b; pts = [[1 + o, 1], [1 + o + a, 1], [1 + b, h + 1], [1, h + 1]]; area = (a + b) * h / 2; why = "(" + a + " + " + b + ") × " + h + " ÷ 2 = " + area + " square units."; }
+  cols = w + 2; rows = h + 2;
+  numberGame(root, "grid", "Area on a grid", G === 4 ? "How many rows? How many in each row?" : G === 5 ? "Look for rectangles. Can you take a piece away? Is it half of something?" : "Count the parallel sides and the height. A = (a + b) × h ÷ 2.", ["What is the area in square units?"], [gridShape(cols, rows, pts, "Shape on a grid")], area * 1000, why, NUMHINT);
+}
+
+// 2. Use the side lengths.
+function gameSides(root) {
+  var G = state.grade, u = pick(["cm", "m"]), fig, area, why;
+  if (G === 4) { var l = rnd(3, 12), w = rnd(2, 9); fig = rectFig(l, w, u); area = l * w; why = l + " × " + w + " = " + area + " " + u + "²."; }
+  else if (G === 5) { var W = rnd(5, 12), H = rnd(4, 9), cw = rnd(2, W - 2), ch = rnd(2, H - 2); fig = ellFig(W, H, cw, ch, u); area = W * H - cw * ch; why = W + " × " + H + " − " + cw + " × " + ch + " = " + W * H + " − " + cw * ch + " = " + area + " " + u + "²."; }
+  else { var t = trapNums(14, 10); while (Math.max(t[0], t[1]) / t[2] > 4) t = trapNums(14, 10); fig = trapFig(t[0], t[1], t[2], u); area = (t[0] + t[1]) * t[2] / 2; why = "(" + t[0] + " + " + t[1] + ") × " + t[2] + " ÷ 2 = " + area + " " + u + "²."; }
+  numberGame(root, "sides", "Use the sides", G === 4 ? "Multiply the length by the width." : G === 5 ? "Find the whole rectangle. Take away the missing corner. Or split it into two rectangles." : "Add the parallel sides. Multiply by the height. Then take half.", ["What is the area in " + u + "²?"], [fig], area * 1000, why, NUMHINT);
+}
+
+// 3. Missing side
+function gameMissing(root) {
+  var G = state.grade, u = pick(["cm", "m"]), q, ans, why;
+  if (G < 6) { var l = rnd(3, G === 4 ? 9 : 12), w = rnd(2, G === 4 ? 9 : 12); q = ["A rectangle has an area of ", el("b", { text: l * w + " " + u + "²" }), " and a length of ", el("b", { text: l + " " + u }), ". What is its width in " + u + "?"]; ans = w; why = l + " × ? = " + l * w + ", and " + l * w + " ÷ " + l + " = " + w + " " + u + "."; }
+  else {
+    var t = trapNums(12, 10), A = (t[0] + t[1]) * t[2] / 2, base = ["A trapezoid has an area of ", el("b", { text: A + " " + u + "²" })];
+    if (Math.random() < 0.5) { q = base.concat([". Its parallel sides are ", el("b", { text: t[0] + " " + u }), " and ", el("b", { text: t[1] + " " + u }), ". What is its height in " + u + "?"]); ans = t[2]; why = A + " × 2 = " + A * 2 + ". Then " + A * 2 + " ÷ " + (t[0] + t[1]) + " = " + ans + " " + u + "."; }
+    else { q = base.concat([". Its height is ", el("b", { text: t[2] + " " + u }), " and one parallel side is ", el("b", { text: t[0] + " " + u }), ". How long is the other parallel side in " + u + "?"]); ans = t[1]; why = A + " × 2 = " + A * 2 + ". " + A * 2 + " ÷ " + t[2] + " = " + (t[0] + t[1]) + ". Then " + (t[0] + t[1]) + " − " + t[0] + " = " + ans + " " + u + "."; }
+  }
+  numberGame(root, "missing", "Missing side", G === 6 ? "Work backwards. Double the area first." : "Work backwards. What times the length makes the area?", q, [], ans * 1000, why, NUMHINT);
+}
+
+// 4. Units. Grades 4 and 5 choose the unit. Grade 6 changes the unit.
+function gameUnits(root) {
+  var G = state.grade;
+  if (G < 6) {
+    var small = ["a stamp", "a book cover", "a cell phone screen", "a playing card", "a sticky note", "a light switch"], mid = ["the gym floor", "a classroom floor", "a parking lot", "a soccer field", "a garage door", "a basketball court"], big = ["the city of Oshawa", "Lake Ontario", "Algonquin Park", "the province of Ontario"];
+    var kind = G === 4 ? pick([0, 1]) : pick([0, 1, 2]), thing = pick([small, mid, big][kind]), right = ["cm²", "m²", "km²"][kind];
+    return choiceGame(root, "units", "Pick the unit", "1 cm² is about the size of your fingernail. 1 m² is about the size of a small table top." + (G === 5 ? " 1 km² is as big as many city blocks." : ""), [], ["Which unit is best for the area of ", el("b", { text: thing }), "?"], G === 4 ? ["cm²", "m²"] : ["cm²", "m²", "km²"], right, "Use " + right + ". " + ["It is small, so you need a small unit.", "It is big, so cm² would give a huge number.", "It is very big, so even m² would give a huge number."][kind]);
+  }
+  var t = pick([["m²", "cm²", 10000], ["cm²", "mm²", 100]]), n, q, ans, why;
+  if (Math.random() < 0.5) { n = pick([rnd(2, 9) * 1000, rnd(1, 9) * 100, rnd(11, 48) * 100, rnd(1, 9) * 500]); ans = n * t[2]; q = show(n) + " " + t[0] + " = ? " + t[1]; why = "1 " + t[0] + " = " + t[2] + " " + t[1] + ", so multiply by " + t[2] + ". " + show(n) + " " + t[0] + " = " + ans / 1000 + " " + t[1] + "."; }
+  else { ans = pick([rnd(2, 9) * 1000, rnd(1, 9) * 100, rnd(11, 48) * 100, rnd(1, 9) * 500]); n = ans * t[2]; q = n / 1000 + " " + t[1] + " = ? " + t[0]; why = "1 " + t[0] + " = " + t[2] + " " + t[1] + ", so divide by " + t[2] + ". " + n / 1000 + " " + t[1] + " = " + show(ans) + " " + t[0] + "."; }
+  numberGame(root, "units", "Change the unit", "To a smaller unit: multiply. To a bigger unit: divide.", [el("b", { text: q })], [], ans, why, "Type a number, like 2500 or 0.4.");
+}
+
+// 5. Same area. Grade 4 finds the match. Grade 5 compares perimeters. Grade 6 compares areas in different units.
+function gameSame(root) {
+  var G = state.grade;
+  if (G === 6) {
+    var x = rnd(2, 95) * 100, y, r = pick([-1, 1, -1, 1, 0]), k = pick([5, 10, 50, 90]);
+    y = r === 0 ? x : x + r * k * 10 * (Math.random() < 0.5 ? 1 : 10); if (y <= 0) { y = x + 500; r = 1; }
+    var L = "0." + ("0000" + x).slice(-4).replace(/0+$/, "") + " m²", R = y + " cm²";
+    if (Math.random() < 0.4) { L = x + " cm²"; R = (y / 10000) + " m²"; }
+    var right = y > x ? R : y < x ? L : "They are equal";
+    return choiceGame(root, "same", "Which is greater?", "1 m² = 10 000 cm². Change them to the same unit first.", [], ["Which area is greater?"], [L, R, "They are equal"], right, "In cm² they are " + x + " and " + y + ".");
+  }
+  var n = pick([12, 16, 18, 20, 24, 30, 36, 40]), ps = [], i; for (i = 2; i * i <= n; i++) if (n % i === 0) ps.push([i, n / i]); if (ps.length < 2) ps.push([1, n]);
+  var two = shuffle(ps).slice(0, 2), nm = function (p) { return p[0] + " by " + p[1]; };
+  if (G === 4) {
+    var ans = nm(two[1]), bad = [], tries = 0; while (bad.length < 2 && tries++ < 200) { var a = Math.max(2, two[1][0] + rnd(-1, 1)), b = two[1][1] + rnd(-2, 2), s = a + " by " + b; if (a <= b && a * b !== n && bad.indexOf(s) < 0) bad.push(s); }
+    return choiceGame(root, "same", "Same area", "Different rectangles can have the same area. Multiply to check.", [], ["Which rectangle has the same area as a ", el("b", { text: nm(two[0]) }), " rectangle?"], shuffle([ans].concat(bad)), ans, two[0][0] + " × " + two[0][1] + " = " + n + " and " + two[1][0] + " × " + two[1][1] + " = " + n + ".");
+  }
+  var P = function (p) { return 2 * (p[0] + p[1]); }, more = Math.random() < 0.5, w = (P(two[0]) > P(two[1])) === more ? two[0] : two[1];
+  choiceGame(root, "same", "Same area, different perimeter", "Both rectangles have the same area. The perimeter is the distance all the way around.", [], ["Which rectangle has the ", el("b", { text: more ? "greater" : "smaller" }), " perimeter?"], two.map(nm), nm(w), "Both have an area of " + n + ". The " + nm(two[0]) + " has a perimeter of " + P(two[0]) + ". The " + nm(two[1]) + " has a perimeter of " + P(two[1]) + ".");
+}
+
+var DRAW = { grid: gameGrid, sides: gameSides, missing: gameMissing, units: gameUnits, same: gameSame };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>
