@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bennett Math Hub</title>
+<meta name="claude:search" content="A student math practice hub for Grades 4, 5 and 6. Pick a grade and a math block, then go through five steps: learn, practise, play, hands-on and check. Links to lessons and practice games on a graph-paper background.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -195,15 +196,236 @@ var BLOCKS = [
             ["measure", "Read the protractor", "Pick the right scale"],
             ["build", "Build it", "Drag to make the angle"],
             ["missing", "Missing angle", "Use what you know to find it"]]
+  },
+  {
+    id: "b03", code: "B03", short: "Data", dates: "Dec 2–8 · 5 lessons", title: "Data: collecting, organizing and describing data",
+    learn: {
+      4: [["Chapter 18: Data and Graphs", "Start here for the chapter overview", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a7a7731c5f256b37ef3b001"],
+          ["18.1 Collecting and Describing Data", "Asking questions and collecting data", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a7a7731c5f256b37ef3b001/6d554844-624e-44c6-a822-0af1b7ce4c5d"],
+          ["18.2 Mode, Mean, and Median", "Three ways to describe the middle", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a7a7731c5f256b37ef3b001/c3580b4b-1ade-4c70-97ba-7df1c58175b6"],
+          ["18.5 Comparing Sets of Data", "What the measures tell us", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a7a7731c5f256b37ef3b001/79879691-659a-4e7d-b53b-02f3e943f4bd"]],
+      5: [["Chapter 15: Data and Graphs", "Start here for the chapter overview", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bfbfb1592c0cbee3b42e6"],
+          ["15.1 Collecting and Organizing Data", "Samples, populations and tables", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bfbfb1592c0cbee3b42e6/c8ea530a-3c19-46be-afef-a0149989f0f6"],
+          ["15.2 Displaying Data", "Choosing a graph, including stacked-bar graphs", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bfbfb1592c0cbee3b42e6/2f0f9e3b-1d3d-4add-ab91-8ddedb62ab24"],
+          ["15.3 Comparing Sets of Data", "Mean, median and mode", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bfbfb1592c0cbee3b42e6/6e9bd8d6-3372-498b-86af-05276bf42a96"],
+          ["Chapter 15 Wrap Up", "Review the chapter and try the Progress Check", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bfbfb1592c0cbee3b42e6/7bd23398-dd09-4c6d-a1d9-25c72aafa245"]],
+      6: [["Chapter 17: Data and Graphs", "Start here for the chapter overview", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0"],
+          ["17.1 Collecting and Organizing Data", "Discrete, continuous and intervals", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0/92bb8250-0c15-4aa5-b01d-96e28fd2d774"],
+          ["17.2 Representing and Interpreting Data", "Histograms and broken-line graphs", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0/7e5d7a79-e5f9-4590-9e7d-8868e2d82db2"],
+          ["17.3 Drawing Conclusions from Graphs", "Making decisions with data", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0/3d55907e-6e9c-4814-8fbd-b57cc83ca5e4"],
+          ["17.4 Range and Measures of Central Tendency", "Mean, median, mode and range", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0/de040d31-c33b-4279-b372-b406e84951ec"],
+          ["Chapter 17 Wrap Up", "Review the chapter and try the Progress Check", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7bf9bd1592c0cbee3b42e0/4259534b-d679-4533-9bbb-df000c182170"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [5, 6],
+    lab: "data-lab.html", labName: "Data Lab",
+    hands: function (G) { return [
+      ["Level the towers", "Build snap-cube towers, then share the cubes so every tower is the same height. That height is the mean.", null, "In class"],
+      ["Fair test: paper airplanes", "Change one thing, measure one thing, keep the rest the same, and repeat the trials", null, "In class"],
+      ["Doodle notes", "Finish colouring and filling in your doodle notes for this block", null, "On paper"]]; },
+    games: [["type", "Data detective", "How would you find out? Is it fair?"],
+            ["mean", "Find the mean", "Add them up, then share equally"],
+            ["median", "Find the median", "Put in order, find the middle"],
+            ["mode", "Mode hunt", "Most common value (Grade 6: range too)"],
+            ["which", "Which measure?", "Mean, median, mode or range"]]
+  },
+  {
+    id: "b04", code: "B04", short: "Fractions", dates: "Dec 9\u201318 \u00b7 8 days", title: "Fractions: representing, comparing and ordering",
+    learn: {
+      4: [["Chapter 12: Fractions", "Start here for the chapter overview", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a712bbc9f830b553023fdb3"],
+          ["12.1 Understanding Fractions", "Parts of a whole", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a712bbc9f830b553023fdb3/da6d7435-0612-46cb-a001-99cb17e46383"],
+          ["12.2 Equivalent Fractions", "Same amount, different names", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a712bbc9f830b553023fdb3/19c0bc0d-e1c3-46de-b84a-b671db0b1005"],
+          ["12.3 Comparing Fractions", "Which fraction is greater?", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a712bbc9f830b553023fdb3/2c6e3ba7-038e-4a29-bca6-0448be792050"]],
+      5: [["Chapter 3: Fractions and Mixed Numbers", "Start here for the chapter overview", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03"],
+          ["3.1 Equivalent Fractions", "Same amount, different names", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03/a5c9fa84-f336-456e-9130-e3fb276ea486"],
+          ["3.2 Mixed Numbers", "Wholes and a part", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03/607fe029-454c-4687-a784-37f81cbcc116"],
+          ["3.3 Improper Fractions", "When the top is bigger than the bottom", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03/bea34c3a-0a60-4f39-9fba-4efa923ea89e"],
+          ["3.4 Renaming Improper Fractions and Mixed Numbers", "Change one into the other", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03/aed3e167-a95e-4040-8855-9290cedcf8bf"],
+          ["3.5 Comparing Fractions and Mixed Numbers", "Which is greater?", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343d8e7df7a7f9ceadde03/f1e54d72-069c-4b80-ac6d-dab87d0835db"],
+          ["4.2 Multiplying and Dividing a Whole Number by a Unit Fraction", "Fractions of whole numbers", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6bac69dd5a0a6fb5d06d16/695d1b87-e584-43a4-94f9-9d62417d9e51"]],
+      6: [["Chapter 6: Operations with Fractions", "Warm up with the chapter opener. Comparing and lowest terms are in your class lessons and the Fraction Lab.", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a70f541e9e22580541de3ac/f51798ff-428f-4376-aa7c-1e98058c3e32"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [4, 5, 6],
+    lab: "fraction-lab.html", labName: "Fraction Lab",
+    hands: function (G) { return [
+      ["Fraction Strips", "Edwin's virtual fraction strips. Line them up to compare and find equal fractions.", EDWIN + "/interactive-tools", "Edwin \u2192"],
+      ["Pizza fractions", "Draw pies to show a mixed number and an improper fraction for the same amount", null, "In class"],
+      ["Counters in groups", "Use counters to find a fraction of a number (Gr 5)", null, "In class"]]; },
+    games: [["compare", "Which is greater?", "Compare two fractions"],
+            ["equiv", "Equivalent", "Fill in the missing number"],
+            ["mixed", "Mixed & improper", "Change one into the other"],
+            ["line", "Number line", "Find the point"],
+            ["of", "Fraction of / Lowest terms", "Gr 5: fraction of a number \u00b7 Gr 6: reduce"]]
+  },
+  {
+    id: "b05", code: "B05", short: "Decimals", dates: "Jan 4\u20138 \u00b7 5 days", title: "Decimal numbers",
+    learn: {
+      4: [["Chapter 13: Decimals", "Start here for the chapter overview", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8"],
+          ["13.1 Understanding Tenths", "Tenths as decimals", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/396edf95-d5dc-4769-ba40-49152cc7e48e"],
+          ["13.2 Comparing Decimals", "Which decimal is greater?", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/4b4af3a6-0103-4ad1-af6e-8594a4e47ecc"],
+          ["13.3 Fractions and Decimals", "Same amount, two ways", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/86e0ac18-019b-4b85-a777-a6675b329f5d"]],
+      5: [["Chapter 5: Decimals", "Start here for the chapter overview", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd"],
+          ["5.1 Understanding Hundredths", "Tenths, hundredths and mixed numbers", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/d63fbe50-40c2-4450-982b-2f88f9542859"],
+          ["5.2 Comparing Decimals", "Line up the places", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/fa2e83df-e985-4a47-a874-bd9ec884feaa"]],
+      6: [["Chapter 4: Decimals", "Start here for the chapter overview", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a6ce3a8dd5a0a6fb5d06ec6"],
+          ["4.1 Understanding Thousandths", "Expanded form and digit values", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a6ce3a8dd5a0a6fb5d06ec6/d6d3b491-9eba-4421-b2dc-13a3f5295279"],
+          ["4.2 Terminating and Repeating Decimals", "Fractions as decimals by dividing", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a6ce3a8dd5a0a6fb5d06ec6/28858970-f31e-4d27-a76f-33ad81138b91"],
+          ["4.3 Comparing and Rounding Decimals", "Order, benchmarks and rounding", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a6ce3a8dd5a0a6fb5d06ec6/cec94a5a-b39d-40ce-a623-56154aa8ccc3"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "decimal-lab.html", labName: "Decimal Lab",
+    hands: function (G) { return [
+      ["Base Ten Blocks", "Edwin's virtual blocks. Let the flat be 1 whole: a rod is a tenth, a small cube is a hundredth.", EDWIN + "/interactive-tools", "Edwin \u2192"],
+      ["Hundred grids", "Shade a decimal, then name it three ways: fraction, words and decimal", null, "In class"],
+      ["Decimal number line", "Clothesline or floor line from 0 to 1: peg cards in order (Gr 6: add 1/4, 1/2, 3/4)", null, "In class"]]; },
+    games: [["grid", "Shaded grid", "Name the shaded decimal"],
+            ["count", "Count on", "Count by tenths or hundredths"],
+            ["value", "Digit value", "What is the digit worth?"],
+            ["compare", "Which is greater?", "Compare decimals \u00b7 Gr 6: benchmarks"],
+            ["rename", "Rename it", "Gr 4\u20135: fractions as decimals \u00b7 Gr 6: divide and round"]]
+  },
+  {
+    id: "b07", code: "B07", short: "Integers \u00b7 Decimal review", dates: "Jan 11\u201313 \u00b7 3 days", title: "Integers (Grade 6) and decimal review (Grades 4\u20135)",
+    learn: {
+      4: [["13.1 Understanding Tenths", "Tenths as decimals", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/396edf95-d5dc-4769-ba40-49152cc7e48e"], ["13.2 Comparing Decimals", "Which decimal is greater?", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/4b4af3a6-0103-4ad1-af6e-8594a4e47ecc"], ["13.6 Rounding Decimals", "Round to the nearest whole number", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/c5410f04-b8e2-4a1a-b227-317cc44b8d3d"], ["13.3 Fractions and Decimals", "Same amount, two ways", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/86e0ac18-019b-4b85-a777-a6675b329f5d"]],
+      5: [["5.1 Understanding Hundredths", "Tenths, hundredths and fractions", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/d63fbe50-40c2-4450-982b-2f88f9542859"], ["5.2 Comparing Decimals", "Line up the places", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/fa2e83df-e985-4a47-a874-bd9ec884feaa"], ["5.3 Rounding Decimals", "Round to the nearest tenth", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/321256d3-1e19-4e16-a607-b4057577de7c"]],
+      6: [["Chapter 9: Positive and Negative Numbers", "Start here for the chapter overview", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a75caa240af7bd7dfe7ff1a"], ["9.1 Integers", "Number lines, opposites and real life", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a75caa240af7bd7dfe7ff1a/38850750-b100-44ba-88aa-e9c88a7593f1"], ["9.3 Comparing and Ordering Numbers", "Which is greater? Put them in order", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a75caa240af7bd7dfe7ff1a/bce8884f-a278-41b5-9ab1-94cd4e206031"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "decimal-lab.html", labName: "Decimal Lab",
+    hands: function (G) { return G === 6 ? [
+      ["Thermometer number line", "Read and compare temperatures above and below zero", null, "In class"],
+      ["Floor number line", "Stand on an integer, then find its opposite and walk to it", null, "In class"],
+      ["Integer cards", "Deal 5 cards with + and \u2212 signs and put them in order", null, "In class"]] : [
+      ["Base Ten Blocks", "Edwin's virtual blocks. Let the flat be 1 whole: a rod is a tenth, a small cube is a hundredth.", EDWIN + "/interactive-tools", "Edwin \u2192"],
+      ["Money", "Show amounts with dollars, dimes and pennies, then write them as decimals", null, "In class"],
+      ["Decimal number line", "Peg decimal cards in order on a clothesline from 0 to 2", null, "In class"]]; },
+    play: function (G) { return G === 6
+      ? { name: "Integer Lab", lab: "integer-lab.html", games: [["compare", "Which is greater?", "Compare positive and negative integers"], ["place", "Place it", "Find the integer on a number line"], ["order", "Put them in order", "Least to greatest, like a thermometer"]] }
+      : { name: "Decimal Lab", lab: "decimal-lab.html", games: [["value", "Digit value", "What is the digit worth?"], ["compare", "Which is greater?", "Compare decimals"], ["rename", "Rename it", "Fractions as decimals"]] }; },
+    games: []
+  },
+  {
+    id: "b08", code: "B08", short: "Location and transformations", dates: "Jan 14\u201322 \u00b7 7 days", title: "Location and transformations",
+    learn: {
+      4: [["Chapter 16: Geometry", "Start here for the chapter overview", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275"], ["16.5 Points on a Coordinate Grid", "Points on a coordinate grid", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275/66ca38ae-f9c0-4be0-a9fa-471fa98a8aef"], ["16.4 Translations", "Slide a point or a shape", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275/7cfd8d46-1cd0-43cd-b701-d99e63c31b7a"], ["16.2 Reflections", "Flip over a mirror line", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275/64519e6d-fc45-4035-a1f8-1d0e73e1175d"], ["16.3 Geometric Patterns", "Patterns with slides and flips", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275/d95b01c2-4abc-4e4b-8f0f-4d7055631643"]],
+      5: [["Chapter 14: Transformations", "Start here for the chapter overview", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bf3fc1592c0cbee3b42d7"], ["14.1 Plots on a Cartesian Plane", "Plot and read points", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bf3fc1592c0cbee3b42d7/cef66f10-aaa5-458c-b02e-5f0f030609f1"], ["14.3 Transformations on a Grid", "Slides and flips on a grid", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bf3fc1592c0cbee3b42d7/3e8e04be-bddc-4558-b574-a046b70e5b2c"], ["14.2 Rotations", "Quarter and half turns", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bf3fc1592c0cbee3b42d7/4f679485-482d-4c52-9d45-ad1c8b36dd68"], ["14.4 Geometric Patterns", "Patterns with transformations", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a7bf3fc1592c0cbee3b42d7/ebd6468d-3dfd-412c-94e9-3c22e3f7824c"]],
+      6: [["Chapter 14: Transformations and Cartesian Planes", "Start here for the chapter overview", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b9017c5f256b37ef3b0d7"], ["14.1 Points on a Coordinate Grid", "All four quadrants", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b9017c5f256b37ef3b0d7/d39df7c5-f7a0-4e77-b500-f5d08ea81660"], ["14.2 Transformations on a Grid", "Translate, reflect and rotate", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b9017c5f256b37ef3b0d7/634392b6-8e65-4c18-b2ec-8cf28cf3a2e9"], ["14.3 Geometric Patterns", "Combine transformations", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b9017c5f256b37ef3b0d7/cb94d617-d606-432f-84a0-b27047f29ad7"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "coordinate-lab.html", labName: "Coordinate Lab",
+    hands: function (G) { return [
+      ["Floor grid", "Stand on a point on a tape grid. Your partner calls a slide; walk it and say your new coordinates.", null, "In class"],
+      ["Mirror or tracing paper", "Check a reflection with a mirror, or trace the shape and flip the paper over the line" + (G > 4 ? "; turn the paper to check a rotation" : ""), null, "In class"],
+      ["Geoboard or grid paper", "Make a shape, then " + (G === 4 ? "slide and flip it" : G === 5 ? "slide, flip and turn it" : "combine two moves") + ". Record each vertex.", null, "In class"]]; },
+    games: [["name", "Name the point", "Read the coordinates"], ["plot", "Plot it", "Tap the point on the grid"], ["slide", "Describe the slide", "How far right or left, up or down?"]]
+  },
+  {
+    id: "b10", code: "B10", short: "Adding and subtracting", dates: "Jan 25\u201327 \u00b7 3 days", title: "Adding and subtracting whole numbers",
+    learn: {
+      4: [["2.3 Addition with Regrouping in Ones, Tens and Hundreds", "Add with regrouping", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a602d28a5da504fda9ac531/8e7ee2b0-6b2e-4bc5-90a0-6af2ddcf6f58"], ["3.3 Subtraction with Regrouping", "Subtract with regrouping", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a33ed537df7a7f9ceadddec/a6d70d4a-2452-407c-b1ab-aca93222f24d"], ["3.4 Subtraction across Zeros", "Subtract across zeros", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a33ed537df7a7f9ceadddec/018fdc67-e69e-4881-b7a6-22c998a2926b"], ["Chapter 4: Using Bar Models to Add and Subtract", "Bar models for word problems", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342b61e1f8176961be4734"]],
+      5: [["2.1 Addition and Subtraction to 100 000", "Add and subtract to 100 000", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343c0ae1f8176961be473d/0a60eb0d-7d98-4866-a13c-d0d08a04ef0b"], ["2.5 Real-World Problems: Operations with Whole Numbers", "Real-world problems", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343c0ae1f8176961be473d/5600eca5-1e81-488b-85ab-a3d0c4c2d51e"]],
+      6: [["3.1 Rounding and Estimating to Add and Subtract", "Estimate, then add and subtract", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a652ace660790321f210373/1f608249-2921-4361-b7aa-85114b5924fb"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "addsub-lab.html", labName: "Add and Subtract Lab",
+    hands: function (G) { return [
+      ["Base Ten Blocks", "Edwin's virtual blocks: trade 10 ones for a ten, or a ten for 10 ones, to see regrouping.", EDWIN + "/interactive-tools", "Edwin \u2192"],
+      ["Place value mat", "Build both numbers on a place value mat, then add or take away, trading as you go", null, "In class"],
+      ["Bar model", "Draw a bar model for a word problem before you choose to add or subtract", null, "In class"]]; },
+    games: [["estimate", "Estimate it", "Round, then add or subtract in your head"], ["solve", "Pick the answer", "Watch out for common mistakes"], ["check", "Check it", "Use addition to check subtraction"]]
+  },
+  {
+    id: "b11", code: "B11", short: "Facts and factors", dates: "Jan 28 \u2013 Feb 3 \u00b7 5 days", title: "Facts (Grades 4\u20135) \u00b7 Factors, primes and divisibility (Grade 6)",
+    learn: {
+      4: [["5.2 Multiplying by 4", "Doubling: ×4", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342dca7df7a7f9ceadddf9/bace9061-ba8a-4c75-92e4-1c73f4ed7e0b"], ["5.5 Multiplying by 8", "Doubling: ×8", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342dca7df7a7f9ceadddf9/f23a7b20-f8de-42b8-adcb-1ced29af9d35"], ["5.6 Multiplying by 9", "×10 take away: ×9", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342dca7df7a7f9ceadddf9/3267a0f1-1d84-4139-81e6-bfccad6e084b"], ["5.4 Multiplying by 7", "Break apart: ×7", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342dca7df7a7f9ceadddf9/c9dc694e-325a-4377-9093-47e24367b3c5"], ["5.7 Dividing Using Related Multiplication Facts", "Divide with related facts", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a342dca7df7a7f9ceadddf9/5f220b03-2847-4efa-b438-08c349b06276"]],
+      5: [["Chapter 2: Operations with Whole Numbers", "Operations with whole numbers", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343c0ae1f8176961be473d"], ["2.2 Multiplying and Dividing by 11 and 12", "×11 and ×12", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a343c0ae1f8176961be473d/b6bac151-f19e-4a92-84f8-2e701911105c"]],
+      6: [["2.1 Identifying Factors, Prime, and Composite Numbers", "Factors, primes and composites", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a65130c660790321f210371/c47992e7-a238-4e41-af94-70f7a0401534"], ["2.2 Identifying Multiples", "Multiples", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a65130c660790321f210371/38dfb1bd-f919-478a-b84d-0e091ee933c8"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "facts-lab.html", labName: "Facts Lab",
+    play: function (G) { return G === 6
+      ? { name: "Facts Lab", lab: "facts-lab.html", games: [["factor", "Find a factor", "Which number divides it?"], ["divisible", "Divisible?", "Use the divisibility rules"], ["prime", "Prime or composite?", "Test 2, 3, 5 and 7"]] }
+      : { name: "Facts Lab", lab: "facts-lab.html", games: [["fact", "Quick facts", "Multiplication facts to " + (G === 4 ? "10 \u00d7 10" : "12 \u00d7 12")], ["divide", "Divide it", "Think multiplication"], ["pairs", "Missing factor", "? \u00d7 6 = 42"]] }; },
+    hands: function (G) { return G === 6 ? [
+      ["Hundred chart", "Sieve for primes: cross out the multiples of 2, 3, 5 and 7", null, "In class"],
+      ["Factor rainbows", "Write the factors of a number in order and join each pair with an arch", null, "In class"],
+      ["Factor tree cards", "Pull a number card and race a partner to its prime factors", null, "In class"]] : [
+      ["Square tiles", "Build every rectangle for a number. Each rectangle is a factor pair.", null, "In class"],
+      ["Arrays on grid paper", "Draw an array, then cut it to show a break-apart fact", null, "In class"],
+      ["Fact cards", "Sort facts by the strategy you use: double, \u00d710, \u00d79 or break apart", null, "In class"]]; },
+    games: []
+  },
+  {
+    id: "b12", code: "B12", short: "Shapes and code", dates: "Feb 4 \u2013 Feb 10 \u00b7 5 days", title: "Shapes, objects and coding",
+    learn: {
+      4: [["15.2 Perpendicular Lines", "Perpendicular lines", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a753295bd9d2b1a513fe13d/0db4f88d-5859-413c-89ee-d0cbba0b84c8"], ["15.3 Parallel Lines", "Parallel lines", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a753295bd9d2b1a513fe13d/8e4b3477-bdba-4597-b0fb-808c5d8ef8d6"], ["16.1 Properties of Rectangles", "Properties of rectangles", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a762a76bd9d2b1a513fe275/8a82698f-663f-4f75-a569-f386cd945810"]],
+      5: [["12.4 Identifying Congruent Triangles", "Congruent shapes", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a738298bd9d2b1a513fdfc9/75b7357e-0d3a-4b04-b5e3-c696b426cb3d"], ["13.2 Constructing Rectangles", "Rectangles", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a747b8840af7bd7dfe7fea1/775c8333-add0-482c-8375-6c10573a3087"], ["13.4 Drawing Views of 3-D Objects", "Top, front and side views", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a747b8840af7bd7dfe7fea1/8a13c258-00b8-48e1-8d24-5db94ec6af5b"]],
+      6: [["13.4 Rotation and Rotational Symmetry", "Rotational symmetry", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b8b0c761ce48c1ced10b1/03d7d197-d124-4db6-bb8e-7b37d6116f4f"], ["13.5 Classifying Quadrilaterals", "Classifying quadrilaterals", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7b8b0c761ce48c1ced10b1/cbde8c3f-5d6b-4bee-ac36-e6f85e7c972d"], ["12.1 Constructing 3-D Objects from Views", "Build from views", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a7a902fc5f256b37ef3b022/7e8d781a-b131-43ed-ae2f-e5943a6005e4"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "shape-lab.html", labName: "Shape Lab",
+    play: function (G) { return G === 4
+      ? { name: "Shape Lab", lab: "shape-lab.html", games: [["rect", "Rectangle or not?", "4 right angles?"], ["sym", "Lines of symmetry", "Fold it in your head"], ["code", "Code it", "Loops and nested loops"]] }
+      : G === 5 ? { name: "Shape Lab", lab: "shape-lab.html", games: [["name", "Name it", "Which quadrilateral?"], ["views", "Views", "Front and side heights"], ["code", "Code it", "Loops and conditions"]] }
+      : { name: "Shape Lab", lab: "shape-lab.html", games: [["name", "Name it", "Which quadrilateral?"], ["sym", "Symmetry", "Lines and rotation"], ["views", "Views", "Front and side heights"]] }; },
+    hands: function (G) { return G === 4 ? [
+      ["Geoboard", "Make a rectangle, a square and a shape that is not a rectangle", null, "In class"],
+      ["Paper folding", "Fold paper rectangles and squares to find every line of symmetry", null, "In class"],
+      ["Be the robot", "Walk a square: move 3 steps, turn right 90\u00b0, four times", null, "In class"]] : G === 5 ? [
+      ["Linking cubes", "Build an object, then draw its top, front and side views", null, "In class"],
+      ["Trace and match", "Trace a shape, turn or flip it, and check if it is congruent", null, "In class"],
+      ["Be the robot", "Act out code with an if \u2026 else to choose a square or a triangle", null, "In class"]] : [
+      ["Geoboard", "Make each quadrilateral and stretch an elastic for each diagonal", null, "In class"],
+      ["Tracing paper", "Turn a traced shape to find its order of rotational symmetry", null, "In class"],
+      ["Linking cubes", "Build from top, front and side views with the fewest cubes", null, "In class"]]; },
+    games: []
+  },
+  {
+    id: "b13", code: "B13", short: "Estimating decimals", dates: "Feb 11\u201312 \u00b7 2 days", title: "Estimating and comparing decimals",
+    learn: {
+      4: [["13.2 Comparing Decimals", "Which decimal is greater?", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/4b4af3a6-0103-4ad1-af6e-8594a4e47ecc"], ["13.6 Rounding Decimals", "Round to the nearest whole number", "/subjects/dbef76e5-a1f6-4eb2-87dc-dd1b1bb4c26c/units/6a72a2d140af7bd7dfe7fcf8/c5410f04-b8e2-4a1a-b227-317cc44b8d3d"]],
+      5: [["5.2 Comparing Decimals", "Line up the places", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/fa2e83df-e985-4a47-a874-bd9ec884feaa"], ["5.3 Rounding Decimals", "Round to the nearest tenth", "/subjects/9d7986d8-338d-42b1-9e4f-6e720d9b4cd0/units/6a6c8c07dd5a0a6fb5d06dfd/321256d3-1e19-4e16-a607-b4057577de7c"]],
+      6: [["4.3 Comparing and Rounding Decimals", "Compare and round to any place", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a6ce3a8dd5a0a6fb5d06ec6/cec94a5a-b39d-40ce-a623-56154aa8ccc3"], ["3.1 Rounding and Estimating to Add and Subtract", "Estimate sums and differences", "/subjects/293cd14f-01b6-4dea-a9d8-84a3124817eb/units/6a652ace660790321f210373/1f608249-2921-4361-b7aa-85114b5924fb"]]
+    },
+    workbook: { 4: "(in each lesson)", 5: "(in each lesson)", 6: "(in each lesson)" },
+    quiz: {},
+    level4: [],
+    lab: "decimal-lab.html", labName: "Decimal Lab",
+    play: function (G) { return { name: "Decimal Lab", lab: "decimal-lab.html", games: [["compare", "Which is greater?", "Line up the places"], ["round", "Round it", G === 4 ? "Nearest whole number" : G === 5 ? "Nearest tenth" : "Any place"], ["estimate", "Estimate it", G === 6 ? "About how much? Over or under?" : "About how much?"]] }; },
+    hands: function (G) { return [
+      ["Closest to 5", G === 4 ? "Roll a number cube to fill __.__ and try to get closest to 5" : "Roll a number cube to fill __.__ __ and try to get closest to 5", null, "In class"],
+      ["Decimal number line", "Peg decimal cards in order, then find the closest whole number", null, "In class"],
+      ["Flyer shopping", "Use a store flyer. Estimate the total before you add it up", null, "In class"]]; },
+    games: []
   }
 ];
 // =========================================================
 
-// The block students see first: change this when the class moves on.
-var CURRENT = "angles";
+// The block students see first when today is not inside a block that the hub has.
+var CURRENT = "b03";
 function quizUrl(B, G) { return B.quiz[G] ? "https://classroom.google.com/c/" + CLASS[G][1] + "/a/" + btoa(B.quiz[G]) + "/details" : "https://classroom.google.com/w/" + CLASS[G][1] + "/t/all"; }
-// Whole-year plan (re-dated Nov 17, 2026). [block, title, first day, last day]
-var YEAR = [["Start", "First 20 days", "2026-09-08", "2026-10-05"], ["B09", "Patterns", "2026-10-06", "2026-10-23"], ["B01", "Whole numbers: place value, estimating and comparing", "2026-10-27", "2026-11-11"], ["B02", "Angles", "2026-11-12", "2026-11-23"], ["B03", "Collecting, organizing and describing data", "2026-11-24", "2026-11-27"], ["B04", "Fractions: representing, comparing and ordering", "2026-11-30", "2026-12-07"], ["B05", "Decimal numbers", "2026-12-08", "2026-12-14"], ["B06", "Probability", "2026-12-15", "2027-01-04"], ["B07", "Integers", "2027-01-05", "2027-01-07"], ["B08", "Location and transformations", "2027-01-08", "2027-01-15"], ["B10", "Adding and subtracting whole numbers", "2027-01-18", "2027-01-20"], ["B11", "Factors, primes and divisibility", "2027-01-21", "2027-01-28"], ["B12", "Shapes, objects and coding", "2027-01-29", "2027-02-05"], ["B13", "Estimating and comparing decimals", "2027-02-08", "2027-02-10"], ["B14", "Decimal operations", "2027-02-11", "2027-02-19"], ["B15", "Multiplying and dividing decimals", "2027-02-22", "2027-03-01"], ["B16", "Area", "2027-03-02", "2027-03-04"], ["B17", "Algebra: expressions and equations", "2027-03-05", "2027-03-23"], ["B18", "Rates, ratios and percent", "2027-03-24", "2027-04-02"], ["B19", "Percent", "2027-04-05", "2027-04-09"], ["B20", "Whole-number operations", "2027-04-12", "2027-04-19"], ["B21", "Dividing whole numbers", "2027-04-20", "2027-04-28"], ["B22", "Surface area", "2027-04-29", "2027-05-04"], ["B23", "Classifying triangles", "2027-05-05", "2027-05-07"], ["B24", "Displaying and interpreting data", "2027-05-10", "2027-05-17"], ["B25", "Coding", "2027-05-18", "2027-05-20"], ["B26", "Financial literacy", "2027-05-21", "2027-05-28"], ["B27", "Area relationships", "2027-05-31", "2027-06-02"], ["B28", "Fraction operations", "2027-06-03", "2027-06-09"], ["B29", "Solving equations and inequalities", "2027-06-10", "2027-06-17"], ["B30", "Operations with fractions and whole numbers", "2027-06-18", "2027-06-24"], ["B31", "Length, mass and capacity", "2027-06-25", "2027-06-29"]];
+// Whole-year plan. [block, title, first day, last day]
+var YEAR = [["Start", "First 20 days", "2026-09-08", "2026-10-05"], ["B09", "Patterns", "2026-10-06", "2026-10-23"], ["B01", "Whole numbers: place value, estimating and comparing", "2026-10-27", "2026-11-11"], ["B02", "Angles", "2026-11-12", "2026-11-23"], ["B03", "Collecting, organizing and describing data", "2026-12-02", "2026-12-08"], ["B04", "Fractions: representing, comparing and ordering", "2026-12-09", "2026-12-18"], ["B05", "Decimal numbers", "2027-01-04", "2027-01-08"], ["B07", "Integers", "2027-01-11", "2027-01-13"], ["B08", "Location and transformations", "2027-01-14", "2027-01-22"], ["B10", "Adding and subtracting whole numbers", "2027-01-25", "2027-01-27"], ["B11", "Factors, primes and divisibility", "2027-01-28", "2027-02-03"], ["B12", "Shapes, objects and coding", "2027-02-04", "2027-02-10"], ["B13", "Estimating and comparing decimals", "2027-02-11", "2027-02-12"], ["B14", "Decimal operations", "2027-02-16", "2027-02-22"], ["B15", "Multiplying and dividing decimals", "2027-02-23", "2027-03-02"], ["B16", "Area", "2027-03-03", "2027-03-05"], ["B17", "Algebra: expressions and equations", "2027-03-08", "2027-03-22"], ["B18", "Rates, ratios and percent", "2027-03-23", "2027-04-01"], ["B19", "Percent", "2027-04-02", "2027-04-06"], ["B20", "Whole-number operations", "2027-04-07", "2027-04-14"], ["B21", "Dividing whole numbers", "2027-04-15", "2027-04-23"], ["B22", "Surface area", "2027-04-26", "2027-04-29"], ["B23", "Classifying triangles", "2027-04-30", "2027-05-04"], ["B24", "Displaying and interpreting data", "2027-05-05", "2027-05-11"], ["B25", "Coding", "2027-05-12", "2027-05-14"], ["B26", "Financial literacy", "2027-05-17", "2027-05-21"], ["B27", "Area relationships", "2027-05-25", "2027-05-27"], ["B28", "Fraction operations", "2027-05-28", "2027-06-01"], ["B29", "Solving equations and inequalities", "2027-06-02", "2027-06-10"], ["B30", "Operations with fractions and whole numbers", "2027-06-11", "2027-06-17"], ["B31", "Length, mass and capacity", "2027-06-18", "2027-06-22"], ["B06", "Probability", "2027-06-23", "2027-06-29"]];
+// Show the block that today falls in, if the hub has it.
+(function () { var t = new Date().toLocaleDateString("en-CA"); YEAR.forEach(function (r) { if (t >= r[2] && t <= r[3]) BLOCKS.forEach(function (b) { if (b.code === r[0]) CURRENT = b.id; }); }); })();
+var TESTS = {"B09": {"5": {"practice": [15, "1JAZlYZn04-grPxeiOO-74fDmgUVLQE5_K5eeAdgRh3o"], "has": 1}, "6": {"practice": [20, "1k6OLKRmimaDD5KlRstMR8mio1aczYjf0veBV69Nvhxg"], "has": 1}}, "B01": {"5": {"practice": [15, "1LzSlLVY2G9zAI02BDxWySGotcfvfjsCo_UkXyw5jujQ"], "has": 1}, "6": {"practice": [20, "1qq8y0XKNBX6u4ajX67_Zrg57Pl92QLVyFCY0WwlAqeE"], "has": 1}}, "B02": {"5": {"practice": [15, "1DP4UikI2oUw06_2stT2dZaLDLAlcla-EvuwqVchQKJc"], "has": 1}, "6": {"practice": [20, "1kW2q_I3EfCi0gmK0Ak5y_LNKn3qsnWkzfBHp9nDsE4g"], "has": 1}}, "B03": {"5": {"practice": [15, "1ClszJq1TqcMST9kzwOQLlM5tK91tFoS5XGNr7_o8Uzk"], "has": 1}, "6": {"practice": [20, "1WNuQYd2VcLizrrygJNERi5N_CrmcS2gAmhlW5ow_fEA"], "has": 1}}, "B04": {"4": {"practice": [12, "1DTO-UKaUya_QiPTFgLQU_1sEjuclC0PF4nlj4n_vF9Q"], "has": 1}, "5": {"practice": [15, "1cn7y1_uI_tBzNBUFfBRCfivM9S2UJYyjh-TE3N2POFU"], "has": 1}, "6": {"practice": [20, "1QEf74OCr-LGfRUXFgtHf-q7wLq-_fosEevW38Im5QTQ"], "has": 1}}, "B05": {"5": {"practice": [15, "1sAHuZHM6psPJM4a34PiHmNCToFdiELaGkzny68FGRlU"], "has": 1}, "6": {"practice": [20, "12krDX_4kOFP5zpIY9cZfHahLr519SEaGz-6R1l9BN48"], "has": 1}, "4": {"practice": [12, "1WyZD5FO4Jgjwmz3Ib-O5dJI6lotA9AzMSoy59vt1oNk"], "has": 1}}};
+var JUMP = {"B01": {"5": [["NS5-1 Place Value", "Book 5.1, pp. 17–19", null, null], ["NS5-2 Expanded Form", "Book 5.1, pp. 20–21", null, null], ["NS5-3 Comparing and Ordering Multi-Digit Numbers", "Book 5.1, pp. 22–24", null, null]], "6": [["NS6-1 Place Value", "Book 6.1, pp. 21–23", null, null]]}, "B02": {"5": [["G5-1 Angles", "Book 5.1, pp. 125–126", null, null], ["G4-4 Benchmark Angles", "Grade 4 book 4.1 or 4.2, pp. 74–76 (ask for a photocopy)", null, null], ["G5-3 Measuring Angles", "Book 5.1, pp. 129–131", null, null], ["G5-4 Measuring and Constructing Angles", "Book 5.1, pp. 132–134", null, null]], "6": [["G6-2 Measuring Angles", "Book 6.1, pp. 95–97", null, null], ["G6-3 Estimating Angles", "Book 6.1, pp. 98–99", null, null], ["G6-4 Constructing Angles", "Book 6.1, pp. 100–101", null, null], ["G6-5 Angles in Polygons", "Book 6.1, pp. 102–103", null, null], ["G6-9 Sum of the Angles in Triangles and Quadrilaterals", "Book 6.1, pp. 111–112", null, null]]}, "B03": {"5": [["PDM5-7 Primary and Secondary Data", "Book 5.1, pp. 167–168", null, null], ["PDM5-8 Samples and Surveys", "Book 5.1, pp. 169–170", null, null], ["PDM5-5 Mean", "Book 5.1, pp. 161–163", null, null], ["PDM5-6 Mean, Median, Mode, and Range", "Book 5.1, pp. 164–166", null, null]], "6": [["PDM6-14 Collecting Data and Using Samples", "Book 6.2, pp. 156–157", null, null], ["PDM6-16 Experiments and Surveys", "Book 6.2, pp. 160–161", null, null], ["Math UP: Summarizing and Comparing Data", "In class with your teacher", null, null]]}, "B04": {"5": [["NS5-37 Fractions and Number Lines", "Book 5.2, pp. 26–27", null, null], ["NS5-38 Comparing and Ordering Fractions", "Book 5.2, pp. 28–30", null, null], ["NS5-39 Equivalent Fractions", "Book 5.2, pp. 31–33", null, null], ["NS5-40 Comparing Fractions Using Equivalent Fractions", "Book 5.2, pp. 34–35", null, null], ["NS5-41 Mixed Numbers (Introduction) and Improper Fractions", "Book 5.2, pp. 36–37", null, null], ["NS5-42 Mixed Numbers and Improper Fractions", "Book 5.2, pp. 38–39", null, null], ["NS5-43 Fractions of Whole Numbers", "Book 5.2, pp. 40–41", null, null]], "6": [["NS6-28 Comparing and Ordering Fractions", "Book 6.1, p. 145", null, null], ["NS6-30 Mixed Numbers and Improper Fractions", "Book 6.1, pp. 148–149", null, null], ["NS6-31 Comparing Fractions on a Number Line", "Book 6.1, p. 150", null, null], ["NS6-32 Equivalent Fractions and Multiplication", "Book 6.1, pp. 151–153", null, null], ["NS6-33 Comparing Fractions Using Equivalent Fractions", "Book 6.1, pp. 154–156", null, null], ["NS6-34 Equivalent Fractions and Division", "Book 6.1, pp. 157–158", null, null]]}, "B05": {"5": [["NS5-46 Decimal Tenths and Hundredths", "Book 5.2, pp. 45–46", null, null], ["NS5-48 Combining Tenths and Hundredths", "Book 5.2, pp. 49–50", null, null], ["Math UP: Counting Forward and Backwards by Hundredths", "In class with your teacher", null, null], ["NS5-49 Decimals Greater Than 1", "Book 5.2, pp. 51–52", null, null], ["NS5-50 Decimal Fractions and Place Value", "Book 5.2, p. 53", null, null]], "6": [["NS6-40 Place Value and Decimals", "Book 6.2, pp. 7–8", null, null], ["Math UP: Relating Tenths, Hundredths, and Thousandths", "In class with your teacher", null, null], ["NS6-42 Comparing Fractions and Decimals", "Book 6.2, pp. 11–12", null, null], ["NS6-43 Ordering Decimals", "Book 6.2, pp. 13–14", null, null]]}, "B09": {"5": [["PA5-1 Increasing and Decreasing Sequences", "Book 5.1, pp. 1–3", null, null], ["PA5-2 Rules for Sequences", "Book 5.1, pp. 4–5", null, null], ["PA5-3 T-tables", "Book 5.1, pp. 6–8", null, null], ["PA5-5 Multiplication and Division Sequences", "Book 5.1, pp. 11–12", null, null], ["PA5-6 Patterns in Times Tables", "Book 5.1, pp. 13–14", null, null], ["PA5-7 Problem Solving with T-tables", "Book 5.1, pp. 15–16", null, null]], "6": [["PA6-3 Extending Patterns", "Book 6.1, pp. 7–8", null, null], ["PA6-4 Pattern Rules", "Book 6.1, pp. 9–11", null, null], ["PA6-5 Table of Values", "Book 6.1, pp. 12–14", null, null], ["PA6-16 Graphing Sequences", "Book 6.2, pp. 86–88", null, null], ["PA6-17 Making Sequences from Graphs", "Book 6.2, pp. 89–90", null, null], ["PA6-18 Dependent and Independent Variables", "Book 6.2, pp. 91–92", null, null], ["PA6-19 Formulas for Tables", "Book 6.2, pp. 93–95", null, null]]}, "B07": {"4": [["NS4-52 Decimal Tenths and Place Value", "Book 4.2, pp. 36–38", null, null], ["NS4-55 Comparing and Ordering Numbers to Tenths", "Book 4.2, pp. 43–45", null, null], ["NS4-53 Relating Tenths to Fractions and Decimals", "Book 4.2, pp. 39–40", null, null]], "5": [["NS5-47 Comparing and Ordering Decimal Tenths and Hundredths", "Book 5.2, pp. 47–48", null, null], ["NS5-58 Rounding Decimals", "Book 5.2, pp. 69–70", null, null], ["NS5-52 Comparing and Ordering Decimal Fractions and Decimals", "Book 5.2, pp. 55–56", null, null], ["NS5-53 Comparing and Ordering Fractions and Decimals", "Book 5.2, pp. 57–58", null, null]], "6": [["NS6-7 Integers", "Book 6.1, pp. 38–40", null, null], ["NS6-8 Opposite Integers", "Book 6.1, pp. 41–42", null, null]]}, "B08": {"4": [["ME4-11 Reflections", "Book 4.2, pp. 87–89", null, null], ["ME4-12 Identifying Reflections", "Book 4.2, pp. 90–91", null, null]], "5": [["G5-13 Coordinate Grids", "Book 5.1, pp. 82–83", null, null], ["G5-15 Translations", "Book 5.1, pp. 87–89", null, null], ["G5-16 Maps", "Book 5.1, pp. 90–91", null, null], ["G5-17 Reflections", "Book 5.1, pp. 92–94", null, null], ["G5-19 Rotations", "Book 5.1, pp. 98–100", null, null], ["G5-18 Reflections and Translations", "Book 5.1, pp. 95–97", null, null], ["G5-20 Translations, Reflections, and Rotations", "Book 5.1, pp. 101–103", null, null]], "6": [["G6-19 Translations and Reflections on a Coordinate Grid", "Book 6.2, pp. 65–66", null, null], ["G6-15 Rotations", "Book 6.2, pp. 54–56", null, null], ["G6-16 More Rotations", "Book 6.2, pp. 57–59", null, null], ["G6-17 Designs and Transformations", "Book 6.2, pp. 60–62", null, null]]}, "B10": {"4": [["NS4-15 Adding Large Numbers", "Book 4.1, pp. 36–39", null, null]], "5": [["NS5-5 Multi-Digit Addition", "Book 5.1, pp. 27–29", null, null], ["NS5-6 Multi-Digit Subtraction", "Book 5.1, pp. 30–32", null, null], ["NS5-7 Addition and Subtraction Word Problems", "Book 5.1, pp. 33–35", null, null]], "6": [["NS6-4 Addition and Subtraction", "Book 6.1, pp. 28–31", null, null], ["NS6-6 Estimating in Addition and Subtraction", "Book 6.1, pp. 35–37", null, null]]}, "B11": {"4": [["PA4-4 Patterns in Times Tables", "Book 4.1, pp. 96–98", null, null], ["NS4-35 Division and Multiplication", "Book 4.1, pp. 144–145", null, null]], "5": [["PA5-4 Multiplying and Dividing by Skip Counting", "Book 5.1, pp. 9–10", null, null], ["PA5-6 Patterns in Times Tables", "Book 5.1, pp. 13–14", null, null]], "6": [["NS6-20 A Shorter Way to Find Factors", "Book 6.1, pp. 127–128", null, null], ["NS6-22 Divisibility by 2, 3, 5, and 9", "Book 6.1, pp. 131–133", null, null], ["NS6-23 Prime Numbers and Composite Numbers", "Book 6.1, pp. 134–137", null, null]]}, "B12": {"4": [["G4-6 Parallel Sides", "Book 4.1, pp. 80\u201382", null, null], ["G4-9 Symmetry", "Book 4.1, pp. 88\u201390", null, null]], "5": [], "6": [["G6-10 Trapezoids and Parallelograms", "Book 6.1, pp. 113\u2013115", null, null], ["G6-11 Symmetry", "Book 6.1, pp. 116\u2013119", null, null], ["G6-12 Classifying Quadrilaterals", "Book 6.1, pp. 120\u2013121", null, null], ["ME6-27 Isometric Drawings", "Book 6.2, pp. 186\u2013188", null, null], ["ME6-28 Side Views", "Book 6.2, pp. 189\u2013190", null, null]]}, "B13": {"4": [], "5": [["NS5-47 Comparing and Ordering Decimal Tenths and Hundredths", "Book 5.2, pp. 47\u201348", null, null], ["NS5-58 Rounding Decimals", "Book 5.2, pp. 69\u201370", null, null]], "6": [["NS6-43 Ordering Decimals", "Book 6.2, pp. 13\u201314", null, null]]}};
 var state = { grade: null, block: CURRENT };
 try { var g = localStorage.getItem("hub-grade"); if (g) state.grade = +g; } catch (e) {}
 var m = /^#g([456])(?:-([a-z0-9]+))?$/.exec(location.hash);
@@ -236,6 +458,22 @@ function yearSection() {
     el("p", { text: "Dates are approximate and may shift with school events." }),
     el("div", { class: "wrapt" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { text: "Block" }), el("th", { text: "Topic" }), el("th", { text: "Dates" }), el("th", { text: "" })])]), el("tbody", {}, rows)])])]);
 }
+function formUrl(id) { return "https://docs.google.com/forms/d/" + id + "/viewform"; }
+function checkItems(B, G) {
+  var T = TESTS[B.code] && TESTS[B.code][G], out = [];
+  if (T && T.practice) out.push(item("Practice test", "Review for the final (" + T.practice[0] + " questions). Use your school account.", formUrl(T.practice[1]), "Form \u2192"));
+  if (T && T.has && !B.quiz[G]) out.push(item("Mid-block check and final test", "Your teacher will post these in your " + CLASS[G][0] + " Google Classroom when it's time.", "https://classroom.google.com/w/" + CLASS[G][1] + "/t/all", "Classroom \u2192"));
+  if (B.quiz[G]) {
+    out.push(item(B.code + " quiz", "Opens your quiz in your " + CLASS[G][0] + " Google Classroom. Use your school account.", quizUrl(B, G), "Classroom \u2192"));
+    out.push(item("Wrong account?", "Quiz not found? Choose your school account, then it opens the quiz.", "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(quizUrl(B, G)), "Choose \u2192"));
+  } else if (!(T && T.has)) {
+    out.push(item(B.code + " quiz", "Find your quiz in your " + CLASS[G][0] + " Google Classroom, under Math.", "https://classroom.google.com/w/" + CLASS[G][1] + "/t/all", "Classroom \u2192"));
+  }
+  out.push((!B.level4 || B.level4.indexOf(G) !== -1)
+    ? item("Level 4 challenge", "Finished the test? Open the challenge sheet, then ask your teacher for a paper copy to write on.", "level4-" + B.code + "-grade" + G + ".pdf", "Open \u2192")
+    : item("Level 4 challenge", "Finished the test? Ask your teacher for the Level 4 challenge.", null, "Ask your teacher"));
+  return out;
+}
 function render() {
   document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
   var bp = document.getElementById("blockpicks");
@@ -247,24 +485,20 @@ function render() {
   if (!state.grade) { main.appendChild(el("p", { class: "note" }, [el("b", { text: "Pick your grade above " }), "to see your practice for this block."])); main.appendChild(yearSection()); return; }
   var B = BLOCKS.filter(function (b) { return b.id === state.block; })[0], G = state.grade;
   main.appendChild(el("div", { class: "blockhead" }, [el("h2", { text: B.code + " · " + B.title }), el("span", { class: "tag", text: "Grade " + G + (B.dates ? " \u00b7 " + B.dates : "") })]));
+  var jump = (JUMP[B.code] && JUMP[B.code][G]) || [];
   var steps = el("div", { class: "steps" });
   steps.append(
-    step(1, "Learn", "Review the lesson", "--learn", B.learn[G].map(function (l) { return item(l[0], l[1], EDWIN + l[2], "Edwin →"); })),
+    step(1, "Learn", "Review the lesson", "--learn", B.learn[G].map(function (l) { return item(l[0], l[1], EDWIN + l[2], "Edwin →"); })
+      .concat(jump.filter(function (j) { return j[2]; }).map(function (j) { return item("JUMP slides: " + j[0], "The class lesson, slide by slide (" + j[1] + ")", j[2], "Slides \u2192"); }))),
     step(2, "Practise", "Show what you know", "--practice", [
       item("Online Workbook " + B.workbook[G], "Inside each Edwin lesson in step 1, under Online Workbook", null, "In Edwin"),
-      item("Knowledge Hook", "Do the mission your teacher assigned", "https://www.knowledgehook.com/", "Open →"),
-      item("JUMP Math pages", "Your pages for this block are in your math folder", null, "On paper")
-    ]),
-    step(3, "Play", B.labName + " games", "--play", B.games.map(function (gm) { return item(gm[1], gm[2], B.lab + "#g" + G + "-" + gm[0], "Play \u2192"); })),
+      (B.kh && B.kh[G]) ? item("Knowledge Hook: " + B.short, "Your teacher's mission for this block", B.kh[G], "Open \u2192")
+                        : item("Knowledge Hook", "Do the mission your teacher assigned", "https://www.knowledgehook.com/", "Open \u2192")
+    ].concat(jump.length ? jump.map(function (j) { return /^Math UP/.test(j[0]) ? item(j[0], j[1], null, "In class") : item(j[0], "JUMP " + j[1], null, "On paper"); })
+                    : [item("JUMP Math pages", "Your pages for this block are in your math folder", null, "On paper")])),
+    step(3, "Play", (B.play ? B.play(G).name : B.labName) + " games", "--play", (B.play ? B.play(G) : B).games.map(function (gm) { return item(gm[1], gm[2], (B.play ? B.play(G).lab : B.lab) + "#g" + G + "-" + gm[0], "Play \u2192"); })),
     step(4, "Hands-on", "Use a math tool", "--hands", B.hands(G).map(function (h) { return item(h[0], h[1], h[2], h[3]); })),
-    step(5, "Check", "Show your teacher", "--check", [
-      B.quiz[G] ? item(B.code + " quiz", "Opens your quiz in your " + CLASS[G][0] + " Google Classroom. Use your school account.", quizUrl(B, G), "Classroom \u2192")
-                : item(B.code + " quiz", "Find your quiz in your " + CLASS[G][0] + " Google Classroom, under Math.", "https://classroom.google.com/w/" + CLASS[G][1] + "/t/all", "Classroom \u2192"),
-      item("Wrong account?", "Quiz not found? Choose your school account, then it opens the quiz.", "https://accounts.google.com/AccountChooser?continue=" + encodeURIComponent(quizUrl(B, G)), "Choose \u2192"),
-      (!B.level4 || B.level4.indexOf(G) !== -1)
-        ? item("Level 4 challenge", "Finished the quiz? Open the challenge sheet, then ask your teacher for a paper copy to write on.", "level4-" + B.code + "-grade" + G + ".pdf", "Open \u2192")
-        : item("Level 4 challenge", "Finished the quiz? Ask your teacher for the Level 4 challenge.", null, "Ask your teacher")
-    ])
+    step(5, "Check", "Show your teacher", "--check", checkItems(B, G))
   );
   main.appendChild(steps);
   main.appendChild(yearSection());

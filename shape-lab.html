@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#fbfcf8; --grid:#e4ebe4; --ink:#1d2a33; --muted:#5d6b73; --accent:#1f4e8c; --good:#1f7a46; --bad:#c0392b; --cold:#2f6fd6; --warm:#d9482b;
+  --display:"Bricolage Grotesque","Arial Rounded MT Bold",system-ui,sans-serif; --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif; color-scheme:light; }
+*{box-sizing:border-box} html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+header{padding:18px 20px 6px;max-width:1040px;margin:0 auto;display:grid;gap:10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,42px);margin:0}
+.sub{color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer} button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tab{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:700;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:#fff}
+main{max-width:1040px;margin:0 auto;padding:8px 20px 40px}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px;box-shadow:6px 6px 0 var(--grid);display:grid;gap:14px}
+.panel h2{font-family:var(--display);font-weight:800;font-size:26px;margin:0}
+.howto{color:var(--muted);margin:0}
+.prompt{font-size:22px;margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.big{font-family:var(--display);font-weight:800;font-size:34px;min-width:120px;padding:14px 22px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.big:hover{background:#eef3fb} .big.done{opacity:.35}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700}
+.score{margin-left:auto;font-weight:700;color:var(--muted)} .score b{color:var(--ink);font-family:var(--display);font-size:20px}
+.feedback{min-height:30px;font-size:18px;border-left:5px solid transparent;padding:6px 12px;border-radius:4px}
+.feedback.good{border-color:var(--good);background:#e8f4ec} .feedback.bad{border-color:var(--bad);background:#fbeaea}
+svg text{font-family:var(--display);font-weight:700}
+.picked{font-family:var(--display);font-size:24px;min-height:36px}
+.note{background:#fff8e1;border:2px dashed #b67c00;border-radius:12px;padding:12px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Shape Lab</h1>
+  <div class="sub" id="sub">B12</div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<main><section class="panel" id="panel"></section></main>
+<script>
+var grade = 5, game = "", score = 0, tries = 0;
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function el(t, a, kids) { var e = document.createElement(t); for (var k in (a || {})) { if (k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+var P = document.getElementById("panel");
+function head(title, how) { P.innerHTML = ""; P.appendChild(el("div", { class: "row" }, [el("h2", { text: title }), el("span", { class: "score" }, ["Score ", el("b", { id: "sc", text: score + " / " + tries })])])); P.appendChild(el("p", { class: "howto", text: how })); }
+function fb(ok, msg) { tries++; if (ok) score++; document.getElementById("sc").textContent = score + " / " + tries; var e = document.getElementById("fb"); e.className = "feedback " + (ok ? "good" : "bad"); e.textContent = msg; }
+function shuffle(a) { return a.sort(function () { return Math.random() - 0.5; }); }
+function buttons(opts, right, done) { var r = el("div", { class: "row" }); opts.forEach(function (o) { var b = el("button", { class: "big", text: String(o) }); b.style.fontSize = "22px"; b.onclick = function () { done(String(o) === String(right)); }; r.appendChild(b); }); P.appendChild(r); P.appendChild(el("div", { class: "feedback", id: "fb" })); }
+function svg(w, h, inner) { var d = el("div"); d.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" role="img">' + inner + '</svg>'; return d; }
+function poly(pts, fill) { return '<polygon points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '" fill="' + fill + '" stroke="#1d2a33" stroke-width="3" stroke-linejoin="round"/>'; }
+// shapes: name, lines of symmetry, rotational order, is it a rectangle, points maker
+var SH = [
+  { n: "square", lines: 4, rot: 4, rect: true, p: function () { var a = rnd(90, 130); return [[0,0],[a,0],[a,a],[0,a]]; } },
+  { n: "rectangle", lines: 2, rot: 2, rect: true, p: function () { var a = rnd(150, 200), b = rnd(70, 110); return [[0,0],[a,0],[a,b],[0,b]]; } },
+  { n: "rhombus", lines: 2, rot: 2, rect: false, p: function () { var a = rnd(70, 95), b = rnd(45, 60); return [[a,0],[2*a,b],[a,2*b],[0,b]]; } },
+  { n: "parallelogram", lines: 0, rot: 2, rect: false, p: function () { var a = rnd(130, 170), b = rnd(70, 100), s = rnd(40, 60); return [[s,0],[s+a,0],[a,b],[0,b]]; } },
+  { n: "trapezoid", lines: 1, rot: 1, rect: false, p: function () { var a = rnd(180, 210), b = rnd(70, 100), s = rnd(40, 60); return [[s,0],[a-s,0],[a,b],[0,b]]; } },
+  { n: "kite", lines: 1, rot: 1, rect: false, p: function () { var w = rnd(50, 60), t = rnd(32, 42), b = rnd(130, 150); return [[w,0],[2*w,t],[w,b],[0,t]]; } }
+];
+var COL = ["#cfe0fb", "#d7efe0", "#fde3d8", "#ece0f7", "#fff1c9"];
+function draw(s) { var pts = s.p(), ang = grade === 4 ? 0 : [0, 0, 15, -20, 30][rnd(0, 4)] * Math.PI / 180;
+  var cx = 0, cy = 0; pts.forEach(function (p) { cx += p[0] / pts.length; cy += p[1] / pts.length; });
+  pts = pts.map(function (p) { var x = p[0] - cx, y = p[1] - cy; return [x * Math.cos(ang) - y * Math.sin(ang), x * Math.sin(ang) + y * Math.cos(ang)]; });
+  var mx = Math.min.apply(null, pts.map(function (p) { return p[0]; })), my = Math.min.apply(null, pts.map(function (p) { return p[1]; }));
+  pts = pts.map(function (p) { return [p[0] - mx + 14, p[1] - my + 14]; });
+  var W = Math.max.apply(null, pts.map(function (p) { return p[0]; })) + 14, H = Math.max.apply(null, pts.map(function (p) { return p[1]; })) + 14;
+  P.appendChild(svg(W, H, poly(pts, COL[rnd(0, 4)]))); }
+function pick(list) { return list[rnd(0, list.length - 1)]; }
+function iso(H) { var s = 38, R = H.length, C = H[0].length, o = "", mz = 0; H.forEach(function (r) { r.forEach(function (h) { mz = Math.max(mz, h); }); });
+  var ox = R * s * 0.9 + 10, oy = mz * s + 10, cubes = [];
+  for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) for (var z = 0; z < H[r][c]; z++) cubes.push([r, c, z]);
+  cubes.sort(function (a, b) { return (a[0] + a[1]) - (b[0] + b[1]) || a[2] - b[2]; });
+  cubes.forEach(function (q) { var x = ox + (q[1] - q[0]) * s * 0.866, y = oy + (q[1] + q[0]) * s * 0.5 - q[2] * s, k = s * 0.866;
+    o += poly([[x,y],[x+k,y+s/2],[x,y+s],[x-k,y+s/2]], "#cfe0fb") + poly([[x-k,y+s/2],[x,y+s],[x,y+2*s],[x-k,y+1.5*s]], "#7ea6ea") + poly([[x,y+s],[x+k,y+s/2],[x+k,y+1.5*s],[x,y+2*s]], "#2f6fd6"); });
+  o = o.replace(/stroke-width="3"/g, 'stroke-width="1.5"');
+  return svg(Math.round(ox + C * s * 0.9 + 10), Math.round(oy + (R + C) * s * 0.5 + s + 12), o); }
+var G = {
+  rect: function () { head("Rectangle or not?", "A rectangle has 4 right angles and 2 pairs of parallel sides. A square counts!");
+    var s = pick(SH); draw(s);
+    buttons(["Rectangle", "Not a rectangle"], s.rect ? "Rectangle" : "Not a rectangle", function (ok) { fb(ok, "It is a " + s.n + ". " + (s.rect ? "It has 4 right angles, so it is a rectangle." : "It does not have 4 right angles, so it is not a rectangle.")); setTimeout(G.rect, 2000); }); },
+  name: function () { head("Name the quadrilateral", "Look at the sides, the angles and the parallel sides. Pick the most exact name.");
+    var s = pick(SH), opts = shuffle(SH.map(function (x) { return x.n; }).filter(function (n) { return n !== s.n; })).slice(0, 2).concat([s.n]); draw(s);
+    buttons(shuffle(opts), s.n, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + "It is a " + s.n + "."); setTimeout(G.name, 1900); }); },
+  sym: function () { head("Lines of symmetry", grade === 6 ? "How many lines of symmetry? (Then think: what is its order of rotational symmetry?)" : "How many ways can you fold it so the two halves match?");
+    var s = pick(SH); draw(s);
+    buttons([0, 1, 2, 4], s.lines, function (ok) { fb(ok, "A " + s.n + " has " + s.lines + " line" + (s.lines === 1 ? "" : "s") + " of symmetry" + (grade === 6 ? " and rotational symmetry of order " + s.rot + "." : ".")); setTimeout(G.sym, 2200); }); },
+  views: function () { var ask = pick(["front", "side"]); head("Views", "Front: look at the face toward the bottom left. Side: look from the right. Read the column heights left to right.");
+    var R = 2, C = rnd(2, 3), H = [], r, c; for (r = 0; r < R; r++) { H.push([]); for (c = 0; c < C; c++) H[r].push(rnd(1, 3)); }
+    P.appendChild(iso(H));
+    var front = [], side = []; for (c = 0; c < C; c++) front.push(Math.max(H[0][c], H[1][c])); for (r = R - 1; r >= 0; r--) side.push(Math.max.apply(null, H[r]));
+    var right = (ask === "front" ? front : side).join(", "), other = (ask === "front" ? side : front).join(", "), rev = (ask === "front" ? front : side).slice().reverse().join(", ");
+    var opts = [right]; [other, rev, (ask === "front" ? front : side).map(function (h) { return h === 3 ? 2 : h + 1; }).join(", ")].forEach(function (o) { if (opts.indexOf(o) < 0) opts.push(o); });
+    P.appendChild(el("p", { class: "prompt" }, ["Heights in the ", el("b", { text: ask + " view" }), ", left to right?"]));
+    buttons(shuffle(opts.slice(0, 3)), right, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + "Front: " + front.join(", ") + ". Side: " + side.join(", ") + "."); setTimeout(G.views, 2400); }); },
+  code: function () { head("Code it", "What shape does the robot draw?");
+    var k = rnd(0, 3), a = rnd(3, 9) * 10, b = rnd(2, 5) * 10, txt, ans;
+    if (k === 0) { txt = "repeat 4\n    move " + a + "\n    turn right 90°"; ans = "square"; }
+    else if (k === 1) { txt = "repeat 3\n    move " + a + "\n    turn right 120°"; ans = "triangle"; }
+    else if (k === 2) { txt = "repeat 6\n    move " + b + "\n    turn right 60°"; ans = "hexagon"; }
+    else { if (b === a) b += 10; txt = "repeat 2\n    move " + a + "\n    turn right 90°\n    move " + b + "\n    turn right 90°"; ans = "rectangle"; }
+    if (grade === 5 && Math.random() < 0.5) { var n = pick([3, 4]); txt = "set sides = " + n + "\nif sides = 4\n    repeat 4: move 50, turn right 90°\nelse\n    repeat 3: move 50, turn right 120°"; ans = n === 4 ? "square" : "triangle"; }
+    if (grade === 4 && Math.random() < 0.4) { var m = rnd(2, 4); txt = "repeat " + m + "\n    repeat 4\n        move 30\n        turn right 90°\n    move 40"; ans = m + " squares"; }
+    var pre = el("pre", { text: txt }); pre.setAttribute("style", "font:18px/1.4 'Courier New',monospace;background:#f3f6f4;border-radius:10px;padding:10px 16px;margin:0");
+    P.appendChild(pre);
+    var opts = ["square", "triangle", "hexagon", "rectangle"]; if (/squares/.test(ans)) opts = ["1 square", "2 squares", "3 squares", "4 squares"];
+    buttons(opts, ans, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + "It draws " + (/squares/.test(ans) ? ans + " in a row." : "a " + ans + ". The turns add to 360°.")); setTimeout(G.code, 2200); }); }
+};
+var SETS = { 4: [["rect", "Rectangle or not?"], ["sym", "Lines of symmetry"], ["code", "Code it"]], 5: [["name", "Name it"], ["views", "Views"], ["code", "Code it"]], 6: [["name", "Name it"], ["sym", "Symmetry"], ["views", "Views"]] };
+function go(g) {
+  var set = SETS[grade] || SETS[5]; if (!set.some(function (s) { return s[0] === g; })) g = set[0][0]; game = g;
+  var tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  set.forEach(function (s) { var b = el("button", { class: "tab", role: "tab", text: s[1] }); b.setAttribute("aria-selected", s[0] === game ? "true" : "false"); b.onclick = function () { go(s[0]); }; tabs.appendChild(b); });
+  document.getElementById("sub").textContent = "Grade " + grade + " · B12 · shapes, views and code";
+  try { history.replaceState(null, "", "#g" + grade + "-" + game); } catch (e) {}
+  G[game]();
+}
+var m = (location.hash || "").match(/^#g(\d)-(\w+)/); if (m) { grade = +m[1]; game = m[2]; }
+go(game);
+</script>
+</body>
+</html>

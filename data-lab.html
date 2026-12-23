@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs; the four measures carry the colour. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><rect x="2" y="18" width="8" height="14" fill="#d9482b"/><rect x="13" y="6" width="8" height="26" fill="#2f6fd6"/><rect x="24" y="12" width="8" height="20" fill="#7b45c9"/><rect x="35" y="22" width="8" height="10" fill="#1f8a5b"/></svg>Data Lab</h1>
+    <span class="sub">B03 Data · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="type" id="t-type">Data detective</button>
+      <button class="tab" role="tab" data-game="mean" id="t-mean">Find the mean</button>
+      <button class="tab" role="tab" data-game="median" id="t-median">Find the median</button>
+      <button class="tab" role="tab" data-game="mode" id="t-mode">Mode hunt</button>
+      <button class="tab" role="tab" data-game="which" id="t-which">Which measure?</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-mean. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["type", "mean", "median", "mode", "which"];
+var state = { grade: 5, game: "type", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+// Numbers are kept in tenths (integers) so decimals never drift; show(x) turns tenths into text.
+function show(t, dec) { var v = t / 10; return dec ? v.toFixed(1) : String(Math.round(v * 100) / 100); }
+function fmtVal(v) { return String(Math.round(v * 100) / 100); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function answerBox(onCheck, label) {
+  var inp = el("input", { type: "text", inputmode: "decimal", id: "ans", autocomplete: "off", "aria-label": label || "Your answer" });
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") onCheck(); });
+  return { node: el("label", { class: "ans", for: "ans" }, [inp]), input: inp };
+}
+function readNum(s) { s = String(s).trim().replace(",", "."); if (s === "" || isNaN(+s)) return null; return +s; }
+function dataRow(vals, dec) { var r = el("div", { class: "data" }); vals.forEach(function (t) { r.appendChild(el("span", { class: "val", text: show(t, dec) })); }); return r; }
+function choiceGame(root, opts, right, game, explain) {
+  var box = el("div", { class: "feedback", "aria-live": "polite" }), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { wrap.appendChild(el("button", { class: "choice", text: o, onclick: function (e) {
+    if (done) return; done = true; var ok = o === right; e.target.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (b) { if (b.textContent === right) b.classList.add("right"); });
+    if (ok) bump(game);
+    fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. It's " + right + ". ") + explain);
+  } })); });
+  return { node: wrap, box: box };
+}
+// Decimals: Grade 5 and 6 get tenths about half the time; Grade 4 stays with whole numbers.
+function useDec() { return state.grade !== 4 && Math.random() < 0.5; }
+function makeSet(n, lo, hi, dec) { var a = []; for (var i = 0; i < n; i++) a.push(dec ? rnd(lo * 10, hi * 10) : rnd(lo, hi) * 10); return a; }
+
+// 1. Data detective: how would you find out? (matches carousel B03.L01-L02)
+var METHOD = [
+  ["What game do my classmates like best?", "Survey", "You ask people for their opinion."],
+  ["Which after-school club would students join?", "Survey", "You ask people what they would choose."],
+  ["How many cars pass the school at 3:00?", "Observation", "You watch and count what happens."],
+  ["How many squirrels visit the playground at recess?", "Observation", "You watch and count."],
+  ["How long is my arm span?", "Measurement", "You use a tool (a tape measure)."],
+  ["What is the mass of my backpack?", "Measurement", "You use a tool (a scale)."],
+  ["Does salt water freeze faster than fresh water?", "Experiment", "You change one thing on purpose and see what happens."],
+  ["Does a toy car roll farther on tile or on carpet?", "Experiment", "You change one thing (the floor) and measure the result."],
+  ["How tall is Mount Everest?", "Secondary data", "Someone else already measured it, so you look it up."],
+  ["How many people lived in Toronto in 1900?", "Secondary data", "You can't collect it yourself, so you look it up."]
+];
+var PRIM = [
+  ["the heights of your classmates, which you measure", "Primary", "You collected it yourself."],
+  ["your own survey answers about favourite snacks", "Primary", "You collected it yourself."],
+  ["the number of birds you count at the feeder", "Primary", "You collected it yourself."],
+  ["last year's snowfall in Ottawa, from a weather website", "Secondary", "Someone else collected it."],
+  ["the length of the St. Lawrence River, from a book", "Secondary", "Someone else collected it."],
+  ["the number of NHL teams, from a newspaper", "Secondary", "Someone else collected it."]
+];
+var CENSUS = [
+  ["A teacher asks all 26 students in the class which book to read next.", "Census", "Everyone in the population is asked."],
+  ["Every family in a building of 40 apartments is asked about the elevator.", "Census", "Everyone is asked."],
+  ["A city of 90 000 people asks 500 of them, chosen at random.", "Sample", "Only some of the population is asked."],
+  ["The principal asks 4 students from each class.", "Sample", "Only some of the students are asked."]
+];
+var BIAS = [
+  ["Don't you agree that gym should be every day?", "Biased", "It pushes people to say yes."],
+  ["Most kids love pizza. Do you?", "Biased", "It tells people what to think first."],
+  ["Isn't summer obviously the best season?", "Biased", "It pushes one answer."],
+  ["What is your favourite season?", "Fair", "It doesn't push any answer."],
+  ["How many hours do you sleep on a school night?", "Fair", "It asks without pushing an answer."],
+  ["Which pet would you most like to have?", "Fair", "It lets people choose freely."]
+];
+var FAIRTEST = [
+  ["Ava tests whether a ball bounces higher from a greater height. What should she keep the same?", "The ball and the floor", ["The drop height", "Nothing", "Only the time of day"], "Change only the drop height; keep the ball and floor the same."],
+  ["Ben tests whether plants grow taller with more light. What should he keep the same?", "The water and the soil", ["The amount of light", "Nothing", "Only the pot colour"], "Change only the light; keep water and soil the same."],
+  ["Cal tests whether longer wings make paper airplanes fly farther. What is the variable he changes?", "Wing length", ["Distance flown", "The thrower", "The paper"], "He changes wing length on purpose and measures distance."],
+  ["Dee tests whether music helps people remember words. What does she measure?", "How many words they remember", ["Whether music plays", "The room", "The time of day"], "Music is changed; the number of words remembered is measured."]
+];
+function gameType(root) {
+  var G = state.grade, r = Math.random(), kind;
+  if (G === 4) kind = r < 0.7 ? "method" : "census";
+  else if (G === 5) kind = r < 0.35 ? "method" : r < 0.55 ? "prim" : r < 0.75 ? "census" : "bias";
+  else kind = r < 0.3 ? "method" : r < 0.45 ? "census" : r < 0.75 ? "predict" : "fair";
+  if (kind === "predict") return gamePredict(root);
+  var s, opts, prompt;
+  if (kind === "method") { s = pick(METHOD); opts = ["Survey", "Observation", "Measurement", "Experiment", "Secondary data"]; prompt = "How would you find out?"; }
+  else if (kind === "prim") { var p = pick(PRIM); s = ["Is this primary or secondary data? " + p[0].charAt(0).toUpperCase() + p[0].slice(1) + ".", p[1], p[2]]; opts = ["Primary", "Secondary"]; prompt = "Primary or secondary data?"; }
+  else if (kind === "census") { s = pick(CENSUS); opts = ["Census", "Sample"]; prompt = "Census or sample?"; }
+  else if (kind === "bias") { var b = pick(BIAS); s = ["“" + b[0] + "”", b[1], b[2]]; opts = ["Biased", "Fair"]; prompt = "Is this survey question biased or fair?"; }
+  else { var f = pick(FAIRTEST); s = [f[0], f[1], f[3]]; opts = shuffle([f[1]].concat(f[2])); prompt = "Make it a fair test."; }
+  var c = choiceGame(root, opts, s[1], "type", s[2]);
+  root.append(el("h2", { text: "Data detective" }), el("p", { class: "howto", text: "Decide how to collect the data, and check that it's fair." }),
+    el("p", { class: "prompt" }, [el("b", { text: prompt })]), el("div", { class: "card", text: s[0] }), c.node,
+    el("div", { class: "row" }, [el("button", { class: "btn ghost", text: "Next one", onclick: render }), scoreEl("type")]), c.box);
+}
+// Grade 6: predict from a sample (the fraction always scales to a whole number)
+function gamePredict(root) {
+  var things = ["play hockey", "walk to school", "have a dog", "play an instrument", "like pizza best", "read every night"];
+  var den = pick([4, 5, 10, 20]), num = rnd(1, den - 1), m = pick([2, 3, 4, 5, 8, 10]), k = num * m, n = den * m;
+  var N = den * pick([20, 25, 30, 40, 50, 60]), ans = N / den * num, what = pick(things);
+  // Wrong choices are common mistakes: the sample count, one part only, the students who don't, or the wrong number of parts.
+  var wrong = [k, N / den, N - ans, ans + N / den, ans - N / den, ans * 2].filter(function (v, i, arr) { return v > 0 && v !== ans && Number.isInteger(v) && arr.indexOf(v) === i; });
+  var opts = shuffle([ans].concat(shuffle(wrong).slice(0, 3))).map(String);
+  var c = choiceGame(root, opts, String(ans), "type", k + "/" + n + " = " + num + "/" + den + " of the sample. " + num + "/" + den + " of " + N + " = " + ans + ".");
+  root.append(el("h2", { text: "Data detective: predict" }), el("p", { class: "howto", text: "A sample shows a fraction of the population. Find the fraction, then scale it up." }),
+    el("div", { class: "card", text: "In a sample of " + n + " students, " + k + " " + what + ". The school has " + N + " students." }),
+    el("p", { class: "prompt" }, ["About how many students in the school ", el("b", { text: what }), "?"]), c.node,
+    el("div", { class: "row" }, [el("button", { class: "btn ghost", text: "Next one", onclick: render }), scoreEl("type")]), c.box);
+}
+
+// 2. Find the mean (sum is made to divide evenly)
+function gameMean(root) {
+  var G = state.grade, dec = useDec(), n = G === 4 ? rnd(3, 5) : rnd(4, 6);
+  var vals = makeSet(n, dec ? 1 : (G === 4 ? 1 : 2), G === 4 ? 20 : dec ? 12 : 40, dec);
+  var unit = dec ? 1 : 10, sum = vals.reduce(function (a, b) { return a + b; }, 0), r = (sum / unit) % n;
+  if (r) { var big = vals.indexOf(Math.max.apply(null, vals));
+    if (vals[big] - r * unit > 0) { vals[big] -= r * unit; sum -= r * unit; } else { vals[big] += (n - r) * unit; sum += (n - r) * unit; } }
+  var mean = sum / n, box = el("div", { class: "feedback", "aria-live": "polite" }), done = false, a = answerBox(check, "Mean");
+  function check() { if (done) return; var v = readNum(a.input.value); if (v === null) { fb(box, "info", "Type a number."); return; } done = true;
+    var ok = Math.abs(v - mean / 10) < 0.001; if (ok) bump("mean");
+    fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. The mean is " + show(mean) + ". ") + "Add them: " + vals.map(function (t) { return show(t, dec); }).join(" + ") + " = " + show(sum, dec) + ". Then " + show(sum, dec) + " ÷ " + n + " = " + show(mean) + "."); }
+  root.append(el("h2", { text: "Find the mean" }), el("p", { class: "howto", text: "The mean is the fair share: add all the values, then divide by how many there are." }),
+    dataRow(vals, dec), el("p", { class: "prompt" }, ["What is the ", el("b", { text: "mean" }), "?"]),
+    el("div", { class: "row" }, [a.node, el("button", { class: "btn", text: "Check", onclick: check }), el("button", { class: "btn ghost", text: "New data", onclick: render }), scoreEl("mean")]), box);
+}
+
+// 3. Find the median
+function gameMedian(root) {
+  var G = state.grade, dec = useDec(), n = G === 4 ? pick([5, 5, 7, 6]) : rnd(5, 8);
+  var vals = makeSet(n, dec ? 1 : 1, dec ? 20 : 50, dec), sorted = vals.slice().sort(function (a, b) { return a - b; });
+  var med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+  var box = el("div", { class: "feedback", "aria-live": "polite" }), done = false, a = answerBox(check, "Median");
+  function check() { if (done) return; var v = readNum(a.input.value); if (v === null) { fb(box, "info", "Type a number."); return; } done = true;
+    var ok = Math.abs(v - med / 10) < 0.001; if (ok) bump("median");
+    var how = n % 2 ? "The middle value is " + show(med, dec) + "." : "The two middle values are " + show(sorted[n / 2 - 1], dec) + " and " + show(sorted[n / 2], dec) + ", so the median is halfway: " + show(med) + ".";
+    fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + "In order: " + sorted.map(function (t) { return show(t, dec); }).join(", ") + ". " + how); }
+  root.append(el("h2", { text: "Find the median" }), el("p", { class: "howto", text: "Put the values in order first. The median is the middle one. If there are two middle values, go halfway between them." }),
+    dataRow(vals, dec), el("p", { class: "prompt" }, ["What is the ", el("b", { text: "median" }), "?"]),
+    el("div", { class: "row" }, [a.node, el("button", { class: "btn", text: "Check", onclick: check }), el("button", { class: "btn ghost", text: "New data", onclick: render }), scoreEl("median")]), box);
+}
+
+// 4. Mode hunt (Grade 6 also gets range questions)
+function gameMode(root) {
+  var G = state.grade;
+  if (G === 6 && Math.random() < 0.45) return gameRange(root);
+  var kind = pick(["one", "one", "two", "none"]), pool = shuffle(Array.from({ length: 30 }, function (_, i) { return i + 1; })), vals, right;
+  if (kind === "one") { var m = pool[0]; vals = [m, m].concat(Math.random() < 0.4 ? [m] : []).concat(pool.slice(1, rnd(4, 5))); right = String(m); }
+  else if (kind === "two") { var p = pool[0], q = pool[1]; vals = [p, p, q, q].concat(pool.slice(2, rnd(3, 5))); var lo = Math.min(p, q), hi = Math.max(p, q); right = lo + " and " + hi; }
+  else { vals = pool.slice(0, rnd(5, 6)); right = "No mode"; }
+  vals = shuffle(vals);
+  var others = shuffle(vals.filter(function (v) { return String(v) !== right && right.indexOf(String(v)) === -1; }));
+  var opts = [right, "No mode"].concat(others.slice(0, 3).map(String)).filter(function (o, i, arr) { return arr.indexOf(o) === i; }).slice(0, 4);
+  if (opts.indexOf(right) === -1) opts[0] = right;
+  opts = shuffle(opts);
+  var explain = kind === "one" ? right + " appears more often than any other value." : kind === "two" ? right + " each appear twice, so there are two modes." : "Every value appears only once, so there is no mode.";
+  var c = choiceGame(root, opts, right, "mode", explain);
+  root.append(el("h2", { text: "Mode hunt" }), el("p", { class: "howto", text: "MOde = MOst. Find the value that appears most often. There can be one mode, two modes, or no mode." }),
+    dataRow(vals.map(function (v) { return v * 10; }), false), el("p", { class: "prompt" }, ["What is the ", el("b", { text: "mode" }), "?"]), c.node,
+    el("div", { class: "row" }, [el("button", { class: "btn ghost", text: "New data", onclick: render }), scoreEl("mode")]), c.box);
+}
+function gameRange(root) {
+  var dec = useDec(), vals = makeSet(rnd(5, 7), 1, dec ? 30 : 60, dec), hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals), rg = hi - lo;
+  var box = el("div", { class: "feedback", "aria-live": "polite" }), done = false, a = answerBox(check, "Range");
+  function check() { if (done) return; var v = readNum(a.input.value); if (v === null) { fb(box, "info", "Type a number."); return; } done = true;
+    var ok = Math.abs(v - rg / 10) < 0.001; if (ok) bump("mode");
+    fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + "Greatest " + show(hi, dec) + " − least " + show(lo, dec) + " = " + show(rg, dec) + "."); }
+  root.append(el("h2", { text: "Mode hunt: range round" }), el("p", { class: "howto", text: "Range = greatest value − least value. It tells you how spread out the data is." }),
+    dataRow(vals, dec), el("p", { class: "prompt" }, ["What is the ", el("b", { text: "range" }), "?"]),
+    el("div", { class: "row" }, [a.node, el("button", { class: "btn", text: "Check", onclick: check }), el("button", { class: "btn ghost", text: "New data", onclick: render }), scoreEl("mode")]), box);
+}
+
+// 5. Which measure?
+var WHICH = [
+  ["The cafeteria wants to know which milk flavour to order the most of.", "Mode", "You want the most popular choice, and flavours are words, so use the mode."],
+  ["A shoe store wants to know which size sells most often.", "Mode", "The most common size is the mode."],
+  ["The class votes for a favourite season. Which season won?", "Mode", "Seasons are qualitative data. Only the mode works for words."],
+  ["Six friends share 48 stickers equally. How many does each get?", "Mean", "Sharing equally is the fair share, which is the mean: 48 ÷ 6 = 8."],
+  ["Daily high temperatures this week were all close together. What was a typical temperature?", "Mean", "The values are close with no outliers, so the mean describes them well."],
+  ["Most houses on a street cost about $500 000, but one mansion costs $4 000 000. What is a typical price?", "Median", "The mansion is an outlier that pulls the mean up. The median stays in the middle."],
+  ["Weekly allowances are $5, $6, $5, $7 and $43. What is a typical allowance?", "Median", "$43 is an outlier. The median ($6) describes most friends better than the mean ($13.20)."],
+  ["Times to get ready for school are 20, 25, 20, 30 and 90 minutes. What is a typical time?", "Median", "90 is an outlier, so the median (25) is more typical than the mean (37)."]
+];
+var WHICH6 = [
+  ["A coach wants to know how consistent a runner's times are.", "Range", "A small range means consistent; a big range means the times are spread out."],
+  ["Two players both have a mean of 11 points. Who is more predictable?", "Range", "The means are the same, so compare the spread: the smaller range is more predictable."],
+  ["How spread out are the test scores in our class?", "Range", "Spread is measured by the range: greatest − least."]
+];
+function gameWhich(root) {
+  var G = state.grade, bank = G === 6 ? WHICH.concat(WHICH6, WHICH6) : WHICH, s = pick(bank);
+  var opts = G === 6 ? ["Mean", "Median", "Mode", "Range"] : ["Mean", "Median", "Mode"];
+  var c = choiceGame(root, opts, s[1], "which", s[2]);
+  root.append(el("h2", { text: "Which measure?" }), el("p", { class: "howto", text: G === 6 ? "Pick the measure that best answers the question. Think: centre or spread? Is there an outlier?" : "Pick the measure that best answers the question. Watch for outliers!" }),
+    el("div", { class: "card", text: s[0] }), c.node, el("div", { class: "row" }, [el("button", { class: "btn ghost", text: "Next question", onclick: render }), scoreEl("which")]), c.box);
+}
+
+var DRAW = { type: gameType, mean: gameMean, median: gameMedian, mode: gameMode, which: gameWhich };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>

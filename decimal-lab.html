@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decimal Lab</title>
+<meta name="claude:search" content="Decimal practice games for Grades 4, 5 and 6: shaded grids, counting on, digit value, comparing, renaming, rounding and estimating. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" fill="#fff" stroke="#1d2a33" stroke-width="2"/><rect x="2" y="2" width="18" height="30" fill="#2f6fd6"/><rect x="20" y="2" width="3" height="12" fill="#2f6fd6"/><circle cx="39" cy="28" r="4" fill="#d9482b"/></svg>Decimal Lab</h1>
+    <span class="sub">B05 Decimal numbers · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="grid" id="t-grid">Shaded grid</button>
+      <button class="tab" role="tab" data-game="count" id="t-count">Count on</button>
+      <button class="tab" role="tab" data-game="value" id="t-value">Digit value</button>
+      <button class="tab" role="tab" data-game="compare" id="t-compare">Which is greater?</button>
+      <button class="tab" role="tab" data-game="rename" id="t-rename">Rename it</button>
+      <button class="tab" role="tab" data-game="round" id="t-round">Round it</button>
+      <button class="tab" role="tab" data-game="estimate" id="t-estimate">Estimate it</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-count. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["grid", "count", "value", "compare", "rename", "round", "estimate"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).trim().replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a decimal, like 0.25."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+// 1. Shaded grid
+function gameGrid(root) {
+  var G = state.grade, grids = G === 4 ? 1 : (Math.random() < 0.3 ? 2 : 1), n = G === 4 ? rnd(1, 9) * 10 : rnd(1, 99), total = (grids - 1) * 100 + n;
+  var svgNS = "http://www.w3.org/2000/svg", wrap = el("div", { class: "row" });
+  for (var g = 0; g < grids; g++) {
+    var count = g < grids - 1 ? 100 : n, svg = document.createElementNS(svgNS, "svg"); svg.setAttribute("viewBox", "0 0 202 202"); svg.setAttribute("width", "180"); svg.setAttribute("height", "180");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Hundred grid with " + count + " squares shaded");
+    for (var i = 0; i < 100; i++) { var c = Math.floor(i / 10), r = i % 10, rect = document.createElementNS(svgNS, "rect");
+      rect.setAttribute("x", 1 + c * 20); rect.setAttribute("y", 1 + r * 20); rect.setAttribute("width", 20); rect.setAttribute("height", 20);
+      rect.setAttribute("fill", i < count ? "#2f6fd6" : "#fff"); rect.setAttribute("stroke", "#1d2a33"); rect.setAttribute("stroke-width", "1"); svg.appendChild(rect); }
+    var frame = document.createElementNS(svgNS, "rect"); frame.setAttribute("x", 1); frame.setAttribute("y", 1); frame.setAttribute("width", 200); frame.setAttribute("height", 200); frame.setAttribute("fill", "none"); frame.setAttribute("stroke", "#1d2a33"); frame.setAttribute("stroke-width", "3"); svg.appendChild(frame);
+    wrap.appendChild(svg);
+  }
+  var ans = total * 10, w = Math.floor(total / 100), tn = Math.floor((total % 100) / 10), hu = total % 10;
+  var explain = (w ? w + " whole grid" + (w > 1 ? "s" : "") + ", " : "") + tn + " full column" + (tn === 1 ? "" : "s") + " (tenths) and " + hu + " more square" + (hu === 1 ? "" : "s") + " (hundredths): " + dec(ans, G === 4 ? 1 : 2) + ".";
+  numberGame(root, "grid", "Shaded grid", "Each grid is 1 whole. A column is one tenth. A small square is one hundredth.", ["What decimal is shaded?"], [wrap], ans, explain);
+}
+
+// 2. Count on / back
+function gameCount(root) {
+  var G = state.grade, step = G === 4 ? 100 : 10, fwd = Math.random() < 0.6, start;
+  if (G === 4) start = rnd(1, 4) * 1000 + pick([700, 800, 600]);
+  else start = rnd(0, 5) * 1000 + pick([960, 970, 980, 360, 470, 580, 690]) + rnd(0, 9) * 10;
+  if (!fwd) start += 4 * step;
+  var seq = []; for (var i = 0; i < 4; i++) seq.push(start + (fwd ? 1 : -1) * i * step);
+  var ans = start + (fwd ? 1 : -1) * 4 * step, p = G === 4 ? 1 : 2;
+  var row1 = el("div", { class: "seq" }, seq.map(function (t) { return el("span", { text: dec(t, p) }); }).concat([el("span", { text: "?" })]));
+  numberGame(root, "count", "Count on", "Count " + (fwd ? "forward" : "back") + " by " + (G === 4 ? "tenths" : "hundredths") + ". Watch what happens when you cross a tenth or a whole!",
+    ["What comes next?"], [row1], ans, "Each step is " + dec(step, p) + ". After " + dec(seq[3], p) + " comes " + dec(ans, p) + ".");
+}
+
+// 3. Digit value
+function gameValue(root) {
+  var G = state.grade, p = G === 4 ? 1 : G === 5 ? 2 : 3, names = ["ones", "tenths", "hundredths", "thousandths"];
+  var digits = [rnd(1, 9)]; for (var i = 0; i < p; i++) digits.push(rnd(1, 9));
+  var pos = rnd(1, p), d = digits[pos];
+  var num = el("div", { class: "digits" }); digits.forEach(function (x, i) { if (i === 1) num.appendChild(document.createTextNode(".")); num.appendChild(el("span", { class: i === pos ? "hl" : "", text: String(x) })); });
+  function label(k) { return k === 0 ? String(d) : "0." + "0".repeat(k - 1) + d; }
+  var right = d + " " + names[pos] + " (" + label(pos) + ")";
+  var opts = []; for (var k = 0; k <= p; k++) opts.push(d + " " + names[k] + " (" + label(k) + ")");
+  choiceGame(root, "value", "Digit value", "Each place is worth ten times the place to its right.", [num], ["What is the underlined ", el("b", { text: String(d) }), " worth?"], opts, right, "It is in the " + names[pos].replace(/s$/, "s") + " place, " + pos + " place" + (pos > 1 ? "s" : "") + " right of the decimal point.");
+}
+
+// 4. Which is greater? (Grade 6 also gets benchmark questions)
+function gameCompare(root) {
+  var G = state.grade;
+  if (G === 6 && Math.random() < 0.35) {
+    var t = rnd(5, 95) * 10 + (Math.random() < 0.5 ? rnd(1, 9) : 0), marks = [[250, "1/4"], [500, "1/2"], [750, "3/4"]];
+    marks.sort(function (a, b) { return Math.abs(a[0] - t) - Math.abs(b[0] - t); });
+    if (Math.abs(marks[0][0] - t) === Math.abs(marks[1][0] - t)) return gameCompare(root);
+    return choiceGame(root, "compare", "Benchmarks", "1/4 = 0.25, 1/2 = 0.5, 3/4 = 0.75.", [], ["Which benchmark is ", el("b", { text: dec(t, t % 10 ? 3 : 2) }), " closest to?"], ["1/4", "1/2", "3/4"], marks[0][1],
+      dec(t, 3) + " is " + dec(Math.abs(marks[0][0] - t), 3) + " away from " + marks[0][1] + " (" + dec(marks[0][0], 2) + ").");
+  }
+  var p = G === 4 ? 1 : G === 5 ? 2 : 3, a, b, unit = p === 1 ? 100 : p === 2 ? 10 : 1;
+  do { var whole = rnd(0, 3) * 1000; a = whole + rnd(1, 999); b = whole + rnd(1, 999);
+    a = a - a % (pick(p === 3 ? [1, 10, 100] : p === 2 ? [10, 100] : [100])); b = b - b % unit; if (a % unit) a -= a % unit;
+  } while (a === b || a % 1000 === 0 || b % 1000 === 0);
+  function sh(t) { var q = t % 10 ? 3 : t % 100 ? 2 : 1; return dec(t, Math.min(q, p)); }
+  var A = sh(a), B = sh(b), right = a > b ? A : B;
+  choiceGame(root, "compare", "Which is greater?", "Line up the places. Fill empty places with zeros, then compare.", [], ["Tap the greater number."], [A, B], right,
+    "Write both with " + p + " decimal place" + (p > 1 ? "s" : "") + ": " + dec(a, p) + " and " + dec(b, p) + ".");
+}
+
+// 5. Rename it
+function gameRename(root) {
+  var G = state.grade;
+  if (G === 6) {
+    if (Math.random() < 0.5) {
+      var f = pick([[1, 4], [3, 4], [1, 8], [3, 8], [5, 8], [7, 8], [1, 5], [2, 5], [4, 5], [1, 20], [7, 20], [9, 20], [3, 25], [1, 2], [7, 10], [3, 16]]);
+      var t = Math.round(f[0] / f[1] * 1000), back = f[1] === 16 ? null : t;
+      if (f[1] === 16) return gameRename(root);
+      return numberGame(root, "rename", "Fraction to decimal", "A fraction bar means divide.", ["Write ", F(f[0], f[1]), " as a decimal."], [], t, f[0] + " ÷ " + f[1] + " = " + dec(t, t % 10 ? 3 : t % 100 ? 2 : 1) + ".");
+    }
+    var r = pick([[1, 3], [2, 3], [1, 6], [5, 6], [1, 9], [4, 9], [7, 9], [2, 11], [5, 11], [1, 7], [3, 7], [5, 12]]), place = pick([1, 2]);
+    var val = r[0] / r[1], rounded = Math.round(val * Math.pow(10, place)) * (place === 1 ? 100 : 10);
+    var long = (val).toFixed(5).replace(/0+$/, "") + "…";
+    return numberGame(root, "rename", "Round repeating decimals", "Divide, then look one place to the right to round.", ["Write ", F(r[0], r[1]), " as a decimal and round to the nearest ", el("b", { text: place === 1 ? "tenth" : "hundredth" }), "."], [], rounded,
+      r[0] + " ÷ " + r[1] + " = " + long + ", which rounds to " + dec(rounded, place) + ".");
+  }
+  var kind = G === 4 ? "tenth" : pick(["tenth", "hund", "mixed", "mixed"]), w = G === 4 ? rnd(0, 3) : rnd(0, 9), n, d;
+  if (kind === "tenth") { d = 10; n = rnd(1, 9); } else if (kind === "hund") { d = 100; n = rnd(1, 99); if (n % 10 === 0) n += 1; w = 0; } else { d = pick([10, 100]); n = d === 10 ? rnd(1, 9) : rnd(1, 99); if (w === 0) w = rnd(1, 9); }
+  var t = w * 1000 + n * (1000 / d), p = d === 10 ? 1 : 2;
+  var shown = w ? el("span", { class: "mixed" }, [el("span", { text: String(w) }), F(n, d)]) : F(n, d);
+  numberGame(root, "rename", "Rename it", "Tenths have 1 decimal place. Hundredths have 2.", ["Write ", shown, " as a decimal."], [], t,
+    (w ? w + " and " : "") + n + (d === 10 ? " tenth" : " hundredth") + (n === 1 ? "" : "s") + " = " + dec(t, p) + ".");
+}
+
+// 6. Round it (unit is the size of the place in thousandths)
+function roundT(t, unit) { return Math.floor((t + unit / 2) / unit) * unit; }
+var PLACES = [[1000, "whole number", 0], [100, "tenth", 1], [10, "hundredth", 2]];
+function gameRound(root) {
+  var G = state.grade, P = G === 4 ? PLACES[0] : G === 5 ? PLACES[1] : pick(PLACES), step = G === 4 ? 100 : G === 5 ? 10 : 1, shown = G - 3, t;
+  do { t = rnd(1, Math.floor(9999 / step)) * step; } while (t % (step * 10) === 0);
+  var low = Math.floor(t / P[0]) * P[0], high = low + P[0], ans = roundT(t, P[0]), mid = low + P[0] / 2;
+  numberGame(root, "round", "Round it", "Find the two choices. Then decide which one is closer. Halfway goes up.", ["Round ", el("b", { text: dec(t, shown) }), " to the nearest ", el("b", { text: P[1] }), "."], [], ans,
+    dec(t, shown) + " is between " + dec(low, P[2]) + " and " + dec(high, P[2]) + ". It is " + (t === mid ? "exactly halfway, so it goes up to " : "closer to ") + dec(ans, P[2]) + ".", "Type a number, like 3 or 0.4.");
+}
+
+// 7. Estimate it
+function gameEstimate(root) {
+  var G = state.grade, step = G === 4 ? 100 : G === 5 ? 10 : 1, shown = G - 3, P = G === 4 ? PLACES[0] : pick([PLACES[0], PLACES[1]]), a, b;
+  function num() { var t; do { t = rnd(1100 / step, 12900 / step) * step; } while (t % (step * 10) === 0); return t; }
+  if (G === 6 && Math.random() < 0.5) {
+    var up = Math.random() < 0.5;
+    a = rnd(1, 9) * 1000 + (up ? rnd(6, 9) : rnd(1, 4)) * 100; b = rnd(1, 9) * 1000 + (up ? rnd(6, 9) : rnd(1, 4)) * 100;
+    var est = roundT(a, 1000) + roundT(b, 1000);
+    return choiceGame(root, "estimate", "Over or under?", "Round both numbers to whole numbers and add.", [], ["Is your estimate for ", el("b", { text: dec(a, 1) + " + " + dec(b, 1) }), " over or under the exact sum?"], ["Over", "Under"], up ? "Over" : "Under",
+      "Both numbers round " + (up ? "up" : "down") + ". The estimate is " + dec(est, 0) + " and the exact sum is " + dec(a + b, 1) + ".");
+  }
+  var minus = Math.random() < 0.5;
+  do { a = num(); b = num(); if (minus && a < b) { var s = a; a = b; b = s; } } while (minus && roundT(a, 1000) - roundT(b, 1000) < 1000);
+  var ra = roundT(a, P[0]), rb = roundT(b, P[0]), op = minus ? " \u2212 " : " + ", ans = minus ? ra - rb : ra + rb;
+  numberGame(root, "estimate", "Estimate it", "Round each number first. Then add or subtract.", ["Round to the nearest " + P[1] + ". About how much is ", el("b", { text: dec(a, shown) + op + dec(b, shown) }), "?"], [], ans,
+    dec(ra, P[2]) + op + dec(rb, P[2]) + " = " + dec(ans, P[2]) + ". The exact answer is " + dec(minus ? a - b : a + b, shown) + ".", "Type a number, like 9 or 3.8.");
+}
+
+var DRAW = { grid: gameGrid, count: gameCount, value: gameValue, compare: gameCompare, rename: gameRename, round: gameRound, estimate: gameEstimate };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>

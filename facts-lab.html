@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facts Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#fbfcf8; --grid:#e4ebe4; --ink:#1d2a33; --muted:#5d6b73; --accent:#1f4e8c; --good:#1f7a46; --bad:#c0392b; --cold:#2f6fd6; --warm:#d9482b;
+  --display:"Bricolage Grotesque","Arial Rounded MT Bold",system-ui,sans-serif; --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif; color-scheme:light; }
+*{box-sizing:border-box} html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+header{padding:18px 20px 6px;max-width:1040px;margin:0 auto;display:grid;gap:10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,42px);margin:0}
+.sub{color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer} button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tab{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:700;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);background:#fff}
+main{max-width:1040px;margin:0 auto;padding:8px 20px 40px}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:20px;box-shadow:6px 6px 0 var(--grid);display:grid;gap:14px}
+.panel h2{font-family:var(--display);font-weight:800;font-size:26px;margin:0}
+.howto{color:var(--muted);margin:0}
+.prompt{font-size:22px;margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.big{font-family:var(--display);font-weight:800;font-size:34px;min-width:120px;padding:14px 22px;border:3px solid var(--ink);border-radius:14px;background:#fff}
+.big:hover{background:#eef3fb} .big.done{opacity:.35}
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:9px 16px;font-weight:700}
+.score{margin-left:auto;font-weight:700;color:var(--muted)} .score b{color:var(--ink);font-family:var(--display);font-size:20px}
+.feedback{min-height:30px;font-size:18px;border-left:5px solid transparent;padding:6px 12px;border-radius:4px}
+.feedback.good{border-color:var(--good);background:#e8f4ec} .feedback.bad{border-color:var(--bad);background:#fbeaea}
+svg text{font-family:var(--display);font-weight:700}
+.picked{font-family:var(--display);font-size:24px;min-height:36px}
+.note{background:#fff8e1;border:2px dashed #b67c00;border-radius:12px;padding:12px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Facts Lab</h1>
+  <div class="sub" id="sub">B11</div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<main><section class="panel" id="panel"></section></main>
+<script>
+var grade = 5, game = "", score = 0, tries = 0;
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function el(t, a, kids) { var e = document.createElement(t); for (var k in (a || {})) { if (k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); }); return e; }
+var P = document.getElementById("panel");
+function head(title, how) { P.innerHTML = ""; P.appendChild(el("div", { class: "row" }, [el("h2", { text: title }), el("span", { class: "score" }, ["Score ", el("b", { id: "sc", text: score + " / " + tries })])])); P.appendChild(el("p", { class: "howto", text: how })); }
+function fb(ok, msg) { tries++; if (ok) score++; document.getElementById("sc").textContent = score + " / " + tries; var e = document.getElementById("fb"); e.className = "feedback " + (ok ? "good" : "bad"); e.textContent = msg; }
+function shuffle(a) { return a.sort(function () { return Math.random() - 0.5; }); }
+function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+function buttons(opts, right, done) { var r = el("div", { class: "row" }); opts.forEach(function (o) { var b = el("button", { class: "big", text: String(o) }); b.style.fontSize = "28px"; b.onclick = function () { done(String(o) === String(right)); }; r.appendChild(b); }); P.appendChild(r); P.appendChild(el("div", { class: "feedback", id: "fb" })); }
+function TOP() { return grade === 4 ? 10 : 12; }
+function isPrime(n) { if (n < 2) return false; for (var p = 2; p * p <= n; p++) if (n % p === 0) return false; return true; }
+function smallFactor(n) { for (var p = 2; p * p <= n; p++) if (n % p === 0) return p; return n; }
+var G = {
+  fact: function () { head("Quick facts", "Pick the product. Use a strategy: double, use ×10, or break it apart.");
+    var a = rnd(2, TOP()), b = rnd(2, TOP()), r = a * b;
+    P.appendChild(el("p", { class: "prompt" }, [el("b", { text: a + " \u00d7 " + b + " = ?" })]));
+    buttons(shuffle(uniq([r, r + a, Math.abs(r - b)])), r, function (ok) { fb(ok, ok ? "Yes! " + a + " \u00d7 " + b + " = " + r + "." : a + " \u00d7 " + b + " = " + r + ". Try: " + (b > 5 ? a + " \u00d7 5 + " + a + " \u00d7 " + (b - 5) + "." : "double or skip count.")); setTimeout(G.fact, 1700); }); },
+  divide: function () { head("Divide it", "Think multiplication: what times the divisor makes the total?");
+    var a = rnd(2, TOP()), b = rnd(2, TOP()), t = a * b;
+    P.appendChild(el("p", { class: "prompt" }, [el("b", { text: t + " \u00f7 " + a + " = ?" })]));
+    buttons(shuffle(uniq([b, b + 1, Math.max(1, b - 1), b + 2]).slice(0, 3)), b, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + a + " \u00d7 " + b + " = " + t + ", so " + t + " \u00f7 " + a + " = " + b + "."); setTimeout(G.divide, 1700); }); },
+  pairs: function () { head("Missing factor", "Find the missing factor.");
+    var a = rnd(2, TOP()), b = rnd(2, TOP()), t = a * b;
+    P.appendChild(el("p", { class: "prompt" }, [el("b", { text: a + " \u00d7 ? = " + t })]));
+    buttons(shuffle(uniq([b, b + 1, Math.max(1, b - 2)]).slice(0, 3)), b, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + a + " \u00d7 " + b + " = " + t + "."); setTimeout(G.pairs, 1600); }); },
+  prime: function () { head("Prime or composite?", "Prime: exactly two factors. Composite: more than two. Test 2, 3, 5 and 7.");
+    var n; do { n = rnd(11, 99); } while (n % 2 === 0 && Math.random() < 0.7);
+    var pr = isPrime(n);
+    P.appendChild(el("p", { class: "prompt" }, ["Is ", el("b", { text: String(n) }), " prime or composite?"]));
+    buttons(["Prime", "Composite"], pr ? "Prime" : "Composite", function (ok) { var f = smallFactor(n); fb(ok, pr ? n + " is prime: only 1 and " + n + "." : n + " is composite: " + f + " \u00d7 " + (n / f) + " = " + n + "."); setTimeout(G.prime, 1900); }); },
+  divisible: function () { head("Divisible?", "Use the rules: last digits for 2, 4, 5, 8, 10; digit sum for 3 and 9; 6 needs 2 and 3.");
+    var d = [2, 3, 4, 5, 6, 8, 9, 10][rnd(0, 7)], n = Math.random() < 0.5 ? d * rnd(120, 1100) : rnd(1000, 9999);
+    var yes = n % d === 0;
+    P.appendChild(el("p", { class: "prompt" }, ["Is ", el("b", { text: String(n) }), " divisible by ", el("b", { text: String(d) }), "?"]));
+    buttons(["Yes", "No"], yes ? "Yes" : "No", function (ok) { var ds = String(n).split("").reduce(function (s, c) { return s + +c; }, 0);
+      var why = d === 3 || d === 9 ? "Digit sum " + ds + "." : d === 4 ? "Last two digits " + String(n).slice(-2) + "." : d === 8 ? "Last three digits " + String(n).slice(-3) + "." : d === 6 ? "Even? " + (n % 2 === 0 ? "yes" : "no") + ". Digit sum " + ds + "." : "Last digit " + String(n).slice(-1) + ".";
+      fb(ok, (yes ? "Yes. " : "No. ") + why); setTimeout(G.divisible, 2100); }); },
+  factor: function () { head("Find a factor", "Which number is a factor (divides with no remainder)?");
+    var a = rnd(3, 12), b = rnd(3, 15), n = a * b, wrong = [];
+    while (wrong.length < 2) { var w = rnd(3, 16); if (n % w !== 0 && wrong.indexOf(w) < 0) wrong.push(w); }
+    P.appendChild(el("p", { class: "prompt" }, ["Which is a factor of ", el("b", { text: String(n) }), "?"]));
+    buttons(shuffle([a].concat(wrong)), a, function (ok) { fb(ok, (ok ? "Yes! " : "Not quite. ") + a + " \u00d7 " + b + " = " + n + "."); setTimeout(G.factor, 1700); }); }
+};
+var SETS = { 4: [["fact", "Quick facts"], ["divide", "Divide it"], ["pairs", "Missing factor"]], 5: [["fact", "Quick facts"], ["divide", "Divide it"], ["pairs", "Missing factor"]], 6: [["factor", "Find a factor"], ["divisible", "Divisible?"], ["prime", "Prime or composite?"]] };
+function go(g) {
+  var set = SETS[grade] || SETS[5]; if (!set.some(function (s) { return s[0] === g; })) g = set[0][0]; game = g;
+  var tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  set.forEach(function (s) { var b = el("button", { class: "tab", role: "tab", text: s[1] }); b.setAttribute("aria-selected", s[0] === game ? "true" : "false"); b.onclick = function () { go(s[0]); }; tabs.appendChild(b); });
+  document.getElementById("sub").textContent = "Grade " + grade + " \u00b7 B11 \u00b7 " + (grade === 6 ? "factors, divisibility and primes" : "facts to " + TOP() + " \u00d7 " + TOP());
+  try { history.replaceState(null, "", "#g" + grade + "-" + game); } catch (e) {}
+  G[game]();
+}
+var m = (location.hash || "").match(/^#g(\d)-(\w+)/); if (m) { grade = +m[1]; game = m[2]; }
+go(game);
+</script>
+</body>
+</html>
