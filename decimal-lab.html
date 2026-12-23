@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decimal Lab</title>
-<meta name="claude:search" content="Decimal practice games for Grades 4, 5 and 6: shaded grids, counting on, digit value, comparing, renaming, rounding and estimating. Pick a grade and a game, answer, and get instant feedback.">
+<meta name="claude:search" content="Decimal practice games for Grades 4, 5 and 6: shaded grids, counting on, digit value, comparing, renaming, rounding, estimating, adding and subtracting. Pick a grade and a game, answer, and get instant feedback.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -97,6 +97,8 @@ svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
       <button class="tab" role="tab" data-game="rename" id="t-rename">Rename it</button>
       <button class="tab" role="tab" data-game="round" id="t-round">Round it</button>
       <button class="tab" role="tab" data-game="estimate" id="t-estimate">Estimate it</button>
+      <button class="tab" role="tab" data-game="add" id="t-add">Add and subtract</button>
+      <button class="tab" role="tab" data-game="missing" id="t-missing">Missing number</button>
     </div>
   </div>
 </header>
@@ -105,7 +107,7 @@ svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
 <script>
 (function () {
 "use strict";
-var GAMES = ["grid", "count", "value", "compare", "rename", "round", "estimate"];
+var GAMES = ["grid", "count", "value", "compare", "rename", "round", "estimate", "add", "missing"];
 var state = { grade: 5, game: "grid", score: {} };
 function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
 function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -257,7 +259,30 @@ function gameEstimate(root) {
     dec(ra, P[2]) + op + dec(rb, P[2]) + " = " + dec(ans, P[2]) + ". The exact answer is " + dec(minus ? a - b : a + b, shown) + ".", "Type a number, like 9 or 3.8.");
 }
 
-var DRAW = { grid: gameGrid, count: gameCount, value: gameValue, compare: gameCompare, rename: gameRename, round: gameRound, estimate: gameEstimate };
+// 8. Add and subtract. Grade 4 tenths, Grade 5 up to hundredths, Grade 6 up to thousandths.
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+function decNum(G, lo, hi) { var step = pick(G === 4 ? [100] : G === 5 ? [10, 10, 100] : [1, 1, 10, 100]); return rnd(Math.ceil(lo / step), Math.floor(hi / step)) * step; }
+function gameAdd(root) {
+  var G = state.grade, minus = Math.random() < 0.5, a, b;
+  do { a = Math.random() < 0.15 ? rnd(3, 12) * 1000 : decNum(G, 1100, 12900); b = decNum(G, 200, 8900); } while (b % 1000 === 0 || (minus && a - b < 100));
+  var ans = minus ? a - b : a + b, p = Math.max(places(a), places(b)), op = minus ? " \u2212 " : " + ";
+  numberGame(root, "add", minus ? "Subtract" : "Add", "Line up the decimal points. Fill empty places with zeros.", [el("b", { text: show(a) + op + show(b) }), " = ?"], [], ans,
+    dec(a, p) + op + dec(b, p) + " = " + dec(ans, p) + ". Check: " + (minus ? dec(ans, p) + " + " + dec(b, p) + " = " + dec(a, p) : dec(ans, p) + " \u2212 " + dec(b, p) + " = " + dec(a, p)) + ".", "Type a number, like 4.5.");
+}
+
+// 9. Missing number
+function gameMissing(root) {
+  var G = state.grade, kind = rnd(0, 2), a, b;
+  do { a = decNum(G, 600, 8900); b = decNum(G, 600, 8900); } while (a % 1000 === 0 || b % 1000 === 0);
+  if (kind === 0) b = (rnd(1, 6) + Math.floor(a / 1000)) * 1000 - a;
+  var c = a + b, p = Math.max(places(a), places(b), places(c)), Q, how;
+  if (kind < 2) { Q = show(a) + " + ? = " + show(c); how = "Subtract to find it: " + dec(c, p) + " \u2212 " + dec(a, p) + " = " + dec(b, p); }
+  else { Q = "? \u2212 " + show(a) + " = " + show(b); how = "Add to find it: " + dec(b, p) + " + " + dec(a, p) + " = " + dec(c, p); }
+  numberGame(root, "missing", "Missing number", "Undo it. Add to undo subtracting. Subtract to undo adding.", ["What number is missing? ", el("b", { text: Q })], [], kind < 2 ? b : c, how + ".", "Type a number, like 4.5.");
+}
+
+var DRAW = { grid: gameGrid, count: gameCount, value: gameValue, compare: gameCompare, rename: gameRename, round: gameRound, estimate: gameEstimate, add: gameAdd, missing: gameMissing };
 var main = document.getElementById("main");
 function render() {
   document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
