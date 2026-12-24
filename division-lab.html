@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Division Lab</title>
+<meta name="claude:search" content="Division practice games for Grades 4, 5 and 6. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="48" height="34" viewBox="0 0 48 34" aria-hidden="true"><g fill="#fff" stroke="#1d2a33" stroke-width="2.4"><rect x="3" y="4" width="20" height="26" rx="5"/><rect x="25" y="4" width="20" height="26" rx="5"/></g><g fill="#2f6fd6"><circle cx="9" cy="12" r="3.4"/><circle cx="9" cy="22" r="3.4"/><circle cx="17" cy="12" r="3.4"/><circle cx="17" cy="22" r="3.4"/><circle cx="31" cy="12" r="3.4"/><circle cx="31" cy="22" r="3.4"/><circle cx="39" cy="12" r="3.4"/><circle cx="39" cy="22" r="3.4"/></g></svg>Division Lab</h1>
+    <span class="sub">B21 Dividing whole numbers · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="facts" id="t-facts">Facts and rules</button>
+      <button class="tab" role="tab" data-game="head" id="t-head">In your head</button>
+      <button class="tab" role="tab" data-game="rem" id="t-rem">Keep sharing</button>
+      <button class="tab" role="tab" data-game="div" id="t-div">Divide</button>
+      <button class="tab" role="tab" data-game="guess" id="t-guess">Try a guess</button>
+      <button class="tab" role="tab" data-game="story" id="t-story">Story problems</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-div. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["facts", "head", "rem", "div", "guess", "story"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).replace(/[\s$\u00a0]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a number."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+function svgEl(html, w, h, label) { var d = el("div", { class: "figure" }); d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '" style="max-width:100%;height:auto;display:block">' + html + "</svg>"; return d; }
+var NUMHINT = "Type a number, like 12.", F = 'font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700"';
+function nf(n) { n = String(n); return n.length > 4 ? n.replace(/\B(?=(\d{3})+$)/g, "\u00a0") : n; }
+function cash(c) { return c % 100 ? "$" + (c / 100).toFixed(2) : "$" + nf(c / 100); }
+function dc(h) { return String(h / 100); }
+function digits(n) { return String(n).split("").map(Number); }
+function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+// 1. Fact families, or divisibility rules in Grade 6
+function gameFacts(root) {
+  var G = state.grade;
+  if (G === 6) {
+    var d = pick([2, 3, 5, 9, 10]), n = rnd(101, 9999); if (Math.random() < 0.55) n = Math.max(d * 12, n - n % d); var s = sum(digits(n)), yes = n % d === 0;
+    var why = d === 2 ? "It ends in " + n % 10 + "." : d === 5 || d === 10 ? "It ends in " + n % 10 + "." : "The digits add to " + s + ", and " + s + (yes ? " is" : " is not") + " in the " + d + " times table.";
+    return choiceGame(root, "facts", "Does it divide evenly?", d === 3 || d === 9 ? "Add the digits. Is the sum in the " + d + " times table?" : "Look at the last digit.", [], ["Can ", el("b", { text: n }), " be divided evenly by " + d + "?"], ["Yes", "No"], yes ? "Yes" : "No", (yes ? "Yes. " : "No. ") + why);
+  }
+  var a = rnd(2, G === 4 ? 9 : 12), b = rnd(3, 9), t = rnd(0, 2);
+  if (t === 0) return numberGame(root, "facts", "Fact families", "Think of the times table.", ["What is ", el("b", { text: a * b + " ÷ " + b }), "?"], [], a * 1000, b + " × " + a + " = " + a * b + ", so " + a * b + " ÷ " + b + " = " + a + ".", NUMHINT);
+  if (t === 1) return numberGame(root, "facts", "Find the missing number", "Use the other facts in the family.", ["What number is missing? ", el("b", { text: "? × " + b + " = " + a * b })], [], a * 1000, a * b + " ÷ " + b + " = " + a + ".", NUMHINT);
+  numberGame(root, "facts", "Find the missing number", "Multiply to go back.", ["What number is missing? ", el("b", { text: "? ÷ " + b + " = " + a })], [], a * b * 1000, a + " × " + b + " = " + a * b + ", so " + a * b + " ÷ " + b + " = " + a + ".", NUMHINT);
+}
+
+// 2. In your head
+function gameHead(root) {
+  var G = state.grade, b = rnd(3, 9), a = rnd(2, 9), z = G === 4 ? pick([10, 100]) : G === 5 ? pick([10, 100]) : pick([100, 1000]), n = a * b * z;
+  if (Math.random() < 0.5) return numberGame(root, "head", "Divide in your head", "Use the basic fact. Then think about the zeros.", ["What is ", el("b", { text: nf(n) + " ÷ " + b }), "?"], [], a * z * 1000, a * b + " ÷ " + b + " = " + a + ", so the answer is " + nf(a * z) + ".", NUMHINT);
+  var c = rnd(1, 9), p, q; if (G === 4) { b = rnd(2, 6); p = b * 10 * rnd(1, 3); q = b * c; } else if (G === 5) { p = b * 10 * rnd(1, 2); q = b * rnd(2, 9); } else { p = b * 100 * a; q = b * 10 * c; }
+  var s = '<rect x="46" y="26" width="170" height="54" fill="#eaf1fb" stroke="#1d2a33" stroke-width="2"/><rect x="216" y="26" width="90" height="54" fill="#fde3d8" stroke="#1d2a33" stroke-width="2"/>' + [["131", "60", nf(p)], ["261", "60", nf(q)], ["131", "18", "?"], ["261", "18", "?"], ["28", "60", b]].map(function (t) { return '<text x="' + t[0] + '" y="' + t[1] + '" text-anchor="middle" ' + F + ' font-size="19" fill="#1d2a33">' + t[2] + "</text>"; }).join("");
+  numberGame(root, "head", "Break it apart", "Divide each part. Then add.", ["What is ", el("b", { text: nf(p + q) + " ÷ " + b }), "?"], [svgEl(s, 310, 84, p + " and " + q + " divided by " + b)], (p + q) / b * 1000, nf(p) + " ÷ " + b + " = " + p / b + " and " + nf(q) + " ÷ " + b + " = " + q / b + ". Add them to get " + (p + q) / b + ".", NUMHINT);
+}
+
+// 3. Remainders, or decimals in Grade 6
+function gameRem(root) {
+  var G = state.grade, b, q, r;
+  if (G === 6) { b = rnd(2, 9); q = Math.random() < 0.5 ? rnd(2, 99) : rnd(11, 499); var one = Math.random() < 0.5; if (one) q = q * 10; if (q % 100 === 0) q += 10;
+    return numberGame(root, "rem", "Divide a decimal", "Put the decimal point in the answer first.", ["What is ", el("b", { text: dc(q * b) + " ÷ " + b }), "?"], [], q * 10, dc(q * b) + " ÷ " + b + " = " + dc(q) + ". Check: " + dc(q) + " × " + b + " = " + dc(q * b) + ".", "Type a number, like 1.25."); }
+  b = rnd(3, 9); q = rnd(2, 9); r = rnd(1, b - 1); var n = b * q + r, w = Math.random() < 0.6;
+  numberGame(root, "rem", "Remainders", "Find the closest fact that does not go over.", [w ? "What is the remainder when you divide " : "How many full groups are there when you divide ", el("b", { text: n + " by " + b }), "?"], [], (w ? r : q) * 1000, q + " × " + b + " = " + q * b + ", and " + n + " − " + q * b + " = " + r + ". So " + n + " ÷ " + b + " = " + q + " R" + r + ".", NUMHINT);
+}
+
+// 4. Divide
+function gameDiv(root) {
+  var G = state.grade, b, q;
+  if (G === 4) { b = rnd(2, 8); q = pick([rnd(11, Math.floor(99 / b) > 11 ? Math.floor(99 / b) : 14), rnd(26, 120)]); }
+  else if (G === 5) { if (Math.random() < 0.5) { b = rnd(3, 9); q = rnd(24, Math.floor(999 / b)); } else { b = rnd(11, 24); q = rnd(11, 28); } }
+  else { b = rnd(12, 39); q = rnd(14, 68); }
+  var n = b * q, t = q - q % 10, o = q % 10, big = q < 100;
+  numberGame(root, "div", "Divide", b > 9 ? "Work it out on paper. Estimate, try and fix." : "Work it out on paper. Start with the biggest place.", ["What is ", el("b", { text: n + " ÷ " + b }), "?"], [], q * 1000, (big && o ? t + " × " + b + " = " + t * b + ", and there is " + (n - t * b) + " left. " + o + " × " + b + " = " + o * b + ". " : "") + "The answer is " + q + ". Check: " + q + " × " + b + " = " + n + ".", NUMHINT);
+}
+
+// 5. Too high, too low or just right?
+function gameGuess(root) {
+  var G = state.grade, b = G === 4 ? rnd(3, 9) : G === 5 ? rnd(11, 25) : rnd(14, 48), q = G === 4 ? rnd(12, 30) : rnd(11, 29), n = b * q + (Math.random() < 0.4 ? 0 : rnd(1, b - 1)), g = q + pick([-2, -1, 0, 0, 1, 2]), m = g * b, left = n - m;
+  var ans = left < 0 ? "Too high" : left >= b ? "Too low" : "Just right";
+  choiceGame(root, "guess", "Try a guess", "Multiply the guess to check it. How much is left?", [], ["Someone tries ", el("b", { text: g }), " for ", el("b", { text: n + " ÷ " + b }), ". Is the guess too high, too low or just right?"], ["Too low", "Just right", "Too high"], ans, g + " × " + b + " = " + m + ". " + (left < 0 ? "That is more than " + n + ", so the guess is too high." : left >= b ? "There is " + left + " left, so another group of " + b + " fits. The guess is too low." : left ? "There is " + left + " left. That is less than " + b + ", so the guess is just right." : "That is exactly " + n + ", so the guess is just right."));
+}
+
+// 6. Story problems
+function gameStory(root) {
+  var G = state.grade, b, q, r, n, t;
+  if (G === 6) {
+    t = rnd(0, 2);
+    if (t === 0) { b = rnd(3, 9); q = rnd(15, 95) * 5; var th = pick(["muffins", "pens", "tickets", "cans of soup"]); return numberGame(root, "story", "Find the cost of 1", "Divide the cost by how many there are.", [b + " " + th + " cost " + cash(b * q) + ". How many dollars does 1 cost?"], [], q * 10, cash(b * q) + " ÷ " + b + " = " + cash(q) + ".", "Type a number, like 1.25."); }
+    if (t === 1) { b = rnd(3, 9); q = rnd(11, 60); var P = pick([["A bike", "a helmet"], ["A tablet", "a case"], ["A coat", "a hat"]]); return numberGame(root, "story", "How many times as many?", "How many equal parts are there in all?", [P[0] + " costs " + b + " times as much as " + P[1] + ". Together they cost $" + (b + 1) * q + ". How many dollars is " + P[1].replace(/^an? /, "the ") + "?"], [], q * 1000, "1 + " + b + " = " + (b + 1) + " equal parts. " + (b + 1) * q + " ÷ " + (b + 1) + " = " + q + ".", NUMHINT); }
+    b = rnd(12, 28); q = rnd(12, 45); return numberGame(root, "story", "Share equally", "Divide the total by the number of groups.", [b * q + " books are shared equally by " + b + " classes. How many books does each class get?"], [], q * 1000, b * q + " ÷ " + b + " = " + q + ".", NUMHINT);
+  }
+  b = G === 4 ? rnd(4, 9) : pick([rnd(6, 9), rnd(12, 24)]); q = G === 4 ? rnd(3, 15) : rnd(5, 19); r = rnd(1, b - 1); n = b * q + r; t = rnd(0, 2);
+  if (t === 0) return numberGame(root, "story", "What about the leftovers?", "Does everyone need a seat?", [n + " people go on a trip. Each van holds " + b + " people. How many vans do they need?"], [], (q + 1) * 1000, n + " ÷ " + b + " = " + q + " R" + r + ". The other " + r + " still " + (r === 1 ? "needs" : "need") + " a ride, so they need " + (q + 1) + " vans.", NUMHINT);
+  if (t === 1) return numberGame(root, "story", "What about the leftovers?", "You can only count full bags.", ["You have " + n + " apples. You put " + b + " in each bag. How many full bags can you make?"], [], q * 1000, n + " ÷ " + b + " = " + q + " R" + r + ". You can make " + q + " full bags.", NUMHINT);
+  numberGame(root, "story", "Share equally", "Divide the total by the number of groups.", [b * q + " cards are shared equally by " + b + " friends. How many cards does each friend get?"], [], q * 1000, b * q + " ÷ " + b + " = " + q + ".", NUMHINT);
+}
+
+var DRAW = { facts: gameFacts, head: gameHead, rem: gameRem, div: gameDiv, guess: gameGuess, story: gameStory };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>
