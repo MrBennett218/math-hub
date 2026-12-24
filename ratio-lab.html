@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio Lab</title>
+<meta name="claude:search" content="Ratio, rate and percent practice games for Grades 4, 5 and 6. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><g stroke-width="2.4"><circle cx="8" cy="9" r="6" fill="#fde3d8" stroke="#d9482b"/><circle cx="22" cy="9" r="6" fill="#fde3d8" stroke="#d9482b"/><g fill="#fff" stroke="#2f6fd6"><circle cx="8" cy="25" r="6"/><circle cx="22" cy="25" r="6"/><circle cx="36" cy="25" r="6"/></g></g></svg>Ratio Lab</h1>
+    <span class="sub">B18 Rates, ratios and percent · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="ratio" id="t-ratio">Ratios</button>
+      <button class="tab" role="tab" data-game="table" id="t-table">Ratio table</button>
+      <button class="tab" role="tab" data-game="one" id="t-one">How much for 1?</button>
+      <button class="tab" role="tab" data-game="many" id="t-many">Find many</button>
+      <button class="tab" role="tab" data-game="buy" id="t-buy">Compare</button>
+      <button class="tab" role="tab" data-game="percent" id="t-percent">Percents and parts</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-table. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["ratio", "table", "one", "many", "buy", "percent"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).trim().replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a number."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+function svgEl(html, w, h, label) { var d = el("div", { class: "figure" }); d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '" style="max-width:100%;height:auto;display:block">' + html + "</svg>"; return d; }
+var NUMHINT = "Type a number, like 12.", F = 'font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700"';
+function uniq(right, wrong) { var out = [right]; shuffle(wrong).forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); }); return shuffle(out); }
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function cash(c) { return c % 100 ? "$" + (c / 100).toFixed(2) : "$" + c / 100; }
+function low(a, b) { var g = gcd(a, b); return a / g + " : " + b / g; }
+
+// 1. Ratios from beads
+function beads(r, b) { var s = "", i, k; [[r, 1], [b, 0]].forEach(function (p, y) { for (i = 0; i < p[0]; i++) s += '<circle cx="' + (18 + i * 34) + '" cy="' + (18 + y * 36) + '" r="14" fill="' + (p[1] ? "#fde3d8" : "#fff") + '" stroke="' + (p[1] ? "#d9482b" : "#2f6fd6") + '" stroke-width="3"/><text x="' + (18 + i * 34) + '" y="' + (24 + y * 36) + '" text-anchor="middle" ' + F + ' font-size="16" fill="' + (p[1] ? "#b3341a" : "#1f56b0") + '">' + (p[1] ? "R" : "B") + "</text>"; }); return svgEl(s, Math.max(r, b) * 34 + 4, 72, r + " red and " + b + " blue"); }
+function gameRatio(root) {
+  var G = state.grade, r, b;
+  if (G === 4) { var k = rnd(2, 5); r = rnd(1, k > 3 ? 2 : 3); b = r * k; return numberGame(root, "ratio", "For every", "Share the blue beads equally among the red beads.", ["For every 1 red bead, how many blue beads are there?"], [beads(r, b)], k * 1000, b + " ÷ " + r + " = " + k + ". There are " + k + " blue beads for every 1 red bead.", NUMHINT); }
+  if (G === 5) { do { r = rnd(1, 8); b = rnd(1, 8); } while (r === b); var t = pick([0, 1, 2]), q = ["red to blue", "blue to red", "red to all the beads"][t], A = [[r, b], [b, r], [r, r + b]], right = A[t].join(" : ");
+    return choiceGame(root, "ratio", "Write the ratio", "The order matters. Say it in the same order as the words.", [beads(r, b)], ["What is the ratio of ", el("b", { text: q }), "?"], uniq(right, [r + " : " + b, b + " : " + r, r + " : " + (r + b), (r + b) + " : " + b]), right, "Count: " + r + " red, " + b + " blue, " + (r + b) + " in all."); }
+  var a, c, g; do { a = rnd(1, 9); c = rnd(1, 9); } while (a === c || gcd(a, c) > 1); g = rnd(2, 9);
+  choiceGame(root, "ratio", "Lowest terms", "What number divides both? Divide both numbers by it.", [], ["Which one is ", el("b", { text: a * g + " : " + c * g }), " in lowest terms?"], uniq(a + " : " + c, [c + " : " + a, (a + 1) + " : " + (c + 1), a + " : " + (c + 1), (a + 2) + " : " + c].filter(function (x) { return low.apply(null, x.split(" : ").map(Number)) !== a + " : " + c; })), a + " : " + c, "Divide both numbers by " + g + ": " + a * g + " ÷ " + g + " = " + a + " and " + c * g + " ÷ " + g + " = " + c + ".");
+}
+
+// 2. Ratio tables
+function gameTable(root) {
+  var G = state.grade, a, b, m, i, hide, N;
+  if (G === 4) { a = 1; b = rnd(2, 9); m = [1, 2, 3, rnd(4, 10)]; } else { do { a = rnd(2, G === 5 ? 6 : 9); b = rnd(2, 9); } while (a === b || gcd(a, b) > 1); m = G === 5 ? [1, 2, 3, rnd(4, 6)] : [2, 3, rnd(4, 6), rnd(7, 10)]; }
+  var row = G === 4 || G === 5 ? 1 : rnd(0, 1); hide = G === 6 ? rnd(1, 3) : rnd(2, 3);
+  var top = pick([["Red", "Blue"], ["Cups", "Spoons"], ["Packs", "Cards"]]); if (G === 4) top = ["Packs", "Cards"];
+  var s = "", w = 62, lw = 96;
+  [a, b].forEach(function (v, y) { s += '<rect x="2" y="' + (2 + y * 42) + '" width="' + lw + '" height="42" fill="#eaf1fb" stroke="#1d2a33" stroke-width="2"/><text x="12" y="' + (30 + y * 42) + '" ' + F + ' font-size="18" fill="#1d2a33">' + top[y] + "</text>"; for (i = 0; i < 4; i++) { var h = y === row && i === hide; s += '<rect x="' + (2 + lw + i * w) + '" y="' + (2 + y * 42) + '" width="' + w + '" height="42" fill="' + (h ? "#fff3cd" : "#fff") + '" stroke="#1d2a33" stroke-width="2"/><text x="' + (2 + lw + i * w + w / 2) + '" y="' + (30 + y * 42) + '" text-anchor="middle" ' + F + ' font-size="20" fill="#1d2a33">' + (h ? "?" : v * m[i]) + "</text>"; } });
+  N = [a, b][row] * m[hide];
+  var oth = [a, b][1 - row] * m[hide], lo = low(a, b);
+  numberGame(root, "table", "Fill in the table", G === 6 ? "Every column has the same ratio. Find the lowest terms." : "What do you multiply by to go across?", ["What number is missing?"], [svgEl(s, lw + 4 * w + 4, 88, "table")], N * 1000, G === 4 ? "Each pack has " + b + " cards, so " + m[hide] + " × " + b + " = " + N + "." : "The ratio is " + lo + ". " + (1 - row ? b : a) + " × " + m[hide] + " = " + oth + ", so " + (row ? b : a) + " × " + m[hide] + " = " + N + ".", NUMHINT);
+}
+
+// 3 and 4. Unit rates. Prices are in cents.
+var THING = [["pen", "pens"], ["muffin", "muffins"], ["card", "cards"], ["ticket", "tickets"], ["orange", "oranges"], ["notebook", "notebooks"]];
+function rate(G) { var n, c, t = pick(THING); if (G === 4) { n = rnd(2, 9); c = rnd(2, 9) * 100; } else if (G === 5) { n = pick([2, 3, 4, 5, 6, 8, 10]); c = pick([rnd(1, 9) * 100, rnd(1, 19) * 10, rnd(1, 7) * 50]); } else { n = rnd(3, 12); c = pick([rnd(5, 60) * 5, rnd(21, 199)]); } return [n, c, t]; }
+function gameOne(root) {
+  var G = state.grade;
+  if (Math.random() < 0.4) { var h = rnd(2, G === 4 ? 6 : 9), v = G === 4 ? rnd(3, 9) : G === 5 ? rnd(11, 40) : rnd(41, 115), w = G === 4 ? ["A baker makes", "pies", "hours", "1 hour"] : ["A car goes", "km", "hours", "1 hour"];
+    return numberGame(root, "one", "How much for 1?", "Divide to find how many in 1.", [w[0] + " " + h * v + " " + w[1] + " in " + h + " " + w[2] + ". How many " + w[1] + " is that in " + w[3] + "?"], [], v * 1000, h * v + " ÷ " + h + " = " + v + ".", NUMHINT); }
+  var q = rate(G); numberGame(root, "one", "How much for 1?", "Share the cost equally. Divide.", [q[0] + " " + q[2][1] + " cost " + cash(q[0] * q[1]) + ". How many dollars does 1 " + q[2][0] + " cost?"], [], q[1] * 10, cash(q[0] * q[1]) + " ÷ " + q[0] + " = " + cash(q[1]) + ".", G === 4 ? NUMHINT : "Type a number, like 1.25.");
+}
+function gameMany(root) {
+  var G = state.grade, q = rate(G), m; do { m = rnd(2, 10); } while (m === q[0]);
+  numberGame(root, "many", "Find 1, then find many", "First divide to find 1. Then multiply.", [q[0] + " " + q[2][1] + " cost " + cash(q[0] * q[1]) + ". How many dollars do " + m + " " + q[2][1] + " cost?"], [], q[1] * m * 10, "1 costs " + cash(q[1]) + ". " + m + " × " + cash(q[1]) + " = " + cash(q[1] * m) + ".", G === 4 ? NUMHINT : "Type a number, like 7.50.");
+}
+
+// 5. Compare two rates
+function gameBuy(root) {
+  var G = state.grade, a, b, c, d, L, R;
+  if (Math.random() < 0.6) {
+    do { a = rnd(2, 6); b = rnd(2, 10); c = G === 4 ? rnd(2, 9) * 100 : G === 5 ? rnd(2, 30) * 10 : rnd(20, 60) * 5; d = c + pick([-1, 1]) * (G === 4 ? 100 : G === 5 ? 10 : 5) * rnd(1, 2); } while (a === b || d < 50 || d % (G === 4 ? 100 : 1));
+    L = a + " for " + cash(a * c); R = b + " for " + cash(b * d);
+    return choiceGame(root, "buy", "Which is the better buy?", "Find the cost of 1 for each. The better buy costs less for 1.", [], ["Which is the better buy?"], [L, R], c < d ? L : R, L + " is " + cash(c) + " for 1. " + R + " is " + cash(d) + " for 1."); }
+  do { a = rnd(2, 6); b = rnd(2, 6); c = G === 4 ? rnd(3, 9) : rnd(11, G === 5 ? 30 : 60); d = c + pick([-2, -1, 1, 2]); } while (a === b || d < 2);
+  var P = shuffle(["Kai", "Mia", "Raj", "Nia", "Omar", "Eva"]);
+  choiceGame(root, "buy", "Who is faster?", "Find how many in 1 minute for each person.", [el("div", { class: "card", text: P[0] + " types " + a * c + " words in " + a + " minutes. " + P[1] + " types " + b * d + " words in " + b + " minutes." })], ["Who is faster?"], [P[0], P[1]], c > d ? P[0] : P[1], P[0] + ": " + c + " in 1 minute. " + P[1] + ": " + d + " in 1 minute.");
+}
+
+// 6. Out of 100, percent, and splitting a total
+function gridOf(k) { var s = "", i, u = 15; for (i = 0; i < 100; i++) s += '<rect x="' + (2 + Math.floor(i / 10) * u) + '" y="' + (2 + i % 10 * u) + '" width="' + u + '" height="' + u + '" fill="' + (i < k ? "#8fb4ec" : "#fff") + '" stroke="#1d2a33" stroke-width="1"/>'; return svgEl(s, 154, 154, k + " squares out of 100 are shaded"); }
+function gamePercent(root) {
+  var G = state.grade, k, a, b, p;
+  if (G === 6) { do { a = rnd(1, 7); b = rnd(1, 7); } while (a === b || gcd(a, b) > 1); p = rnd(2, 9); var W = pick([["red", "blue", "beads"], ["pine", "maple", "trees"], ["apple", "grape", "drinks"]]), w = rnd(0, 1), n = [a, b][w];
+    return numberGame(root, "percent", "Split the total", "Add the parts. Divide the total by the number of parts.", ["The ratio of " + W[0] + " to " + W[1] + " " + W[2] + " is " + a + " : " + b + ". There are " + p * (a + b) + " in all. How many are " + W[w] + "?"], [], n * p * 1000, a + " + " + b + " = " + (a + b) + " parts. " + p * (a + b) + " ÷ " + (a + b) + " = " + p + ". " + n + " × " + p + " = " + n * p + ".", NUMHINT); }
+  if (G === 4) { if (Math.random() < 0.5) { k = rnd(1, 19) * 5; return numberGame(root, "percent", "Out of 100", "Each full column is 10 squares.", ["How many squares out of 100 are shaded?"], [gridOf(k)], k * 1000, "Count the columns by 10. There are " + k + " shaded.", NUMHINT); } k = rnd(1, 9); return numberGame(root, "percent", "Out of 100", "10 groups of 10 make 100.", [k + " out of 10 is the same as how many out of 100?"], [], k * 10000, k + " × 10 = " + k * 10 + ".", NUMHINT); }
+  if (Math.random() < 0.35) { k = rnd(3, 97); var no = Math.random() < 0.4; return numberGame(root, "percent", "Percent", "Percent means out of 100.", ["What percent is ", el("b", { text: no ? "not shaded" : "shaded" }), "?"], [gridOf(k)], (no ? 100 - k : k) * 1000, k + " out of 100 are shaded" + (no ? ", so 100 − " + k + " = " + (100 - k) + " are not" : "") + ".", NUMHINT); }
+  b = pick([2, 4, 5, 10, 20, 25, 50]); a = rnd(1, b - 1);
+  numberGame(root, "percent", "Fraction to percent", "Make the bottom number 100.", ["Write ", el("b", { text: a + "/" + b }), " as a percent. ? %"], [], a * 100 / b * 1000, a + "/" + b + " = " + a * 100 / b + "/100 = " + a * 100 / b + "%.", NUMHINT);
+}
+
+var DRAW = { ratio: gameRatio, table: gameTable, one: gameOne, many: gameMany, buy: gameBuy, percent: gamePercent };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>
