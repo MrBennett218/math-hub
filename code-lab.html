@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Lab</title>
+<meta name="claude:search" content="Loops, choices, robot paths and flowchart practice games for Grades 4, 5 and 6. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="4" width="26" height="9" rx="2.5" fill="#fbd9b0" stroke="#c9741a" stroke-width="2"/><path d="M6 14V34H18" fill="none" stroke="#c9741a" stroke-width="4"/><rect x="12" y="17" width="24" height="9" rx="2.5" fill="#cfe0f8" stroke="#2f6fd6" stroke-width="2"/></svg>Code Lab</h1>
+    <span class="sub">B25 Coding · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="run" id="t-run">Run the code</button>
+      <button class="tab" role="tab" data-game="loops" id="t-loops">Count the loops</button>
+      <button class="tab" role="tab" data-game="choose" id="t-choose">If and else</button>
+      <button class="tab" role="tab" data-game="robot" id="t-robot">Walk the robot</button>
+      <button class="tab" role="tab" data-game="fix" id="t-fix">Fix it</button>
+      <button class="tab" role="tab" data-game="short" id="t-short">Make it shorter</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-choose. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["run", "loops", "choose", "robot", "fix", "short"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).replace(/[\s$\u00a0]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a number."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+function svgEl(html, w, h, label) { var d = el("div", { class: "figure" }); d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '" style="max-width:100%;height:auto;display:block">' + html + "</svg>"; return d; }
+var NUMHINT = "Type a number, like 12.", F = 'font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700"', INK = "#1d2a33";
+function uniq(right, wrong) { var out = [right]; shuffle(wrong).forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); }); return shuffle(out); }
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function tx(x, y, t, a, s) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (a || "middle") + '" ' + F + ' font-size="' + (s || 15) + '" fill="' + INK + '">' + t + "</text>"; }
+function pg(p, f) { return '<polygon points="' + p.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '" fill="' + (f || "#eaf1fb") + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>'; }
+function mx(a) { return Math.max.apply(null, a); }
+
+
+
+
+// A small code language. Two spaces of indent for each level.
+function parse(t) { var L = t.split("\n").map(function (l) { return [(l.length - l.trimStart().length) / 2, l.trim()]; }), i = 0; function blk(d) { var o = []; while (i < L.length && L[i][0] === d) { var s = L[i][1], b = null; i++; if (i < L.length && L[i][0] > d) b = blk(d + 1); o.push([s, b]); } return o; } return blk(0); }
+function val(e, v) { return /^\d+$/.test(e) ? +e : v[e]; }
+function run(t, face) {
+  var v = {}, said = [], n = {}, pos = [0, 0], dir = face || 0, path = [[0, 0]];
+  function test(c) { var m = c.match(/^(\w+) is (even|odd)$/); if (m) return (val(m[1], v) % 2 === 0) === (m[2] === "even"); m = c.match(/^(\w+) (\S) (\w+)$/); var a = val(m[1], v), b = val(m[3], v); return m[2] === "<" ? a < b : m[2] === ">" ? a > b : m[2] === "≥" ? a >= b : a === b; }
+  function go(B) { var last = false; B.forEach(function (q) { var s = q[0], b = q[1], m, k;
+    if (m = s.match(/^repeat (\d+) times$/)) for (k = 0; k < +m[1]; k++) go(b); else if (s.slice(0, 3) === "if ") { last = test(s.slice(3)); if (last) go(b); } else if (s === "else") { if (!last) go(b); }
+    else if (m = s.match(/^say “(.+)”$/)) said.push(m[1]); else if (s === "say x") said.push(String(v.x));
+    else if (m = s.match(/^move (\d+)$/)) { for (k = 0; k < +m[1]; k++) { pos = [pos[0] + [1, 0, -1, 0][dir], pos[1] + [0, 1, 0, -1][dir]]; path.push(pos); } } else if (s === "turn right") dir = (dir + 1) % 4; else if (s === "turn left") dir = (dir + 3) % 4;
+    else if (m = s.match(/^(\w+) = (\w+)(?: ([+−×]) (\w+))?$/)) { var a = val(m[2], v); if (m[3]) { var c = val(m[4], v); a = m[3] === "+" ? a + c : m[3] === "−" ? a - c : a * c; } v[m[1]] = a; } else n[s] = (n[s] || 0) + 1; }); }
+  go(parse(t)); return { v: v, said: said, n: n, pos: pos, path: path };
+}
+var KC = { r: ["#fbd9b0", "#c9741a"], i: ["#dccff5", "#6f45b8"], s: ["#cfe0f8", "#2f6fd6"], o: ["#cdeadb", "#1f8a5b"] };
+function codeSvg(t) {
+  var y = 3, s = "", W = 0; function dr(B, x) { B.forEach(function (q) { var l = q[0], c = KC[/^repeat/.test(l) ? "r" : /^if|^else/.test(l) ? "i" : /=/.test(l) ? "s" : "o"], w = Math.max(96, l.length * 9.4 + 22), y0 = y; y += 33;
+    if (q[1]) { dr(q[1], x + 22); s += '<path d="M' + (x + 7) + " " + (y0 + 28) + "V" + (y - 1) + "H" + (x + 34) + '" fill="none" stroke="' + c[1] + '" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>'; y += 7; }
+    s += '<rect x="' + x + '" y="' + y0 + '" width="' + w + '" height="30" rx="6" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="1.8"/>' + tx(x + 11, y0 + 21, l.replace("<", "&lt;"), "start", 16); W = Math.max(W, x + w); }); }
+  dr(parse(t), 3); return svgEl(s, W + 4, y + 3, "code: " + t.replace(/ {2}/g, "__").replace(/\n/g, " | ").replace(/"/g, ""));
+}
+function ops(small) { return pick(["+", "+", "−", "×"].slice(0, small ? 2 : 4)); }
+
+// 1. Run the code
+function gameRun(root) {
+  var G = state.grade, t, r; do { var a = rnd(1, 9), k = rnd(2, 5), b = rnd(2, 6), c = rnd(1, 5);
+    t = G === 4 ? pick(["x = " + a + "\nx = x + " + b + "\nx = x × " + rnd(2, 4), "x = " + a + "\nrepeat " + k + " times\n  x = x + " + b, "x = " + (a + 25) + "\nrepeat " + k + " times\n  x = x − " + b]) : G === 5 ? pick(["x = " + a + "\nrepeat " + k + " times\n  x = x + " + b + "\nx = x − " + c, "x = " + a + "\nrepeat 3 times\n  x = x × 2", "x = " + a + "\nrepeat " + rnd(2, 3) + " times\n  x = x × 2\n  x = x + " + c]) : pick(["x = " + a + "\nrepeat " + rnd(2, 3) + " times\n  repeat " + rnd(2, 4) + " times\n    x = x + " + b, "x = " + c + "\nrepeat 2 times\n  repeat " + rnd(2, 3) + " times\n    x = x + " + b + "\n  x = x × 2", "x = " + a + "\nrepeat " + k + " times\n  x = x + " + (b + 2) + "\n  x = x − " + rnd(1, 3)]);
+    r = run(t).v.x; } while (r < 0 || r > 200);
+  numberGame(root, "run", "Run the code", "Go one line at a time. Write x every time it changes.", ["What is x at the end?"], [codeSvg(t)], r * 1000, "At the end, x = " + r + ".", NUMHINT);
+}
+
+// 2. Count the loops
+function gameLoops(root) {
+  var G = state.grade, a = rnd(2, 5), b = rnd(2, 6), c = rnd(2, 3), A = pick([["clap", "claps"], ["jump", "jumps"], ["tap", "taps"], ["spin", "spins"]]), t = "repeat " + a + " times\n  repeat " + b + " times\n    " + A[0], q = rnd(0, 2);
+  if (G === 6 && q > 0) t = "repeat " + a + " times\n  repeat " + b + " times\n    repeat " + c + " times\n      " + A[0]; else if (q === 1) t += "\n  stomp";
+  if (q === 1 && G < 6) return numberGame(root, "loops", "Count the loops", "Which line is only in the outside loop?", ["How many ", el("b", { text: "stomps" }), " are there?"], [codeSvg(t)], a * 1000, "Stomp is only in the outside loop, so it runs " + a + " times.", NUMHINT);
+  var n = run(t).n[A[0]]; numberGame(root, "loops", "Count the loops", "The inside loop runs again every time the outside loop runs.", ["How many " + A[1] + " are there in all?"], [codeSvg(t)], n * 1000, a + " × " + b + (n > a * b ? " × " + c : "") + " = " + n + ".", NUMHINT);
+}
+
+// 3. If and else
+function gameChoose(root) {
+  var G = state.grade, n = rnd(2, 12), x = pick([n - 1, n, n + 1, rnd(1, 15)]), c = pick(["x > " + n, "x < " + n, "x is even", "x is odd", "x ≥ " + n]), t;
+  if (G === 4 || Math.random() < 0.35) { t = "x = " + x + "\nif " + c + "\n  say “star”\nelse\n  say “moon”"; var s = run(t).said[0]; return choiceGame(root, "choose", "If or else?", "Check the if line. Is it true?", [codeSvg(t)], ["What does the computer say?"], ["star", "moon", "both"], s, "x is " + x + ". “" + c + "” is " + (s === "star" ? "true, so the if part runs." : "not true, so the else part runs.")); }
+  var rep = G === 6 || Math.random() < 0.5, a = rnd(2, 5), b = rnd(1, 6), d = rep ? "  " : "", r; t = "x = " + x + (rep ? "\nrepeat " + rnd(2, 3) + " times" : "") + "\n" + d + "if " + c + "\n" + d + "  x = x + " + a + "\n" + d + "else\n" + d + "  x = x " + pick(["+", "×"]) + " " + (b < 2 ? 2 : b); r = run(t).v.x;
+  numberGame(root, "choose", "Run the choice", rep ? "Check the if line again every time." : "Only one part runs.", ["What is x at the end?"], [codeSvg(t)], r * 1000, "At the end, x = " + r + ".", NUMHINT);
+}
+
+// 4. Walk the robot
+function gameRobot(root) {
+  var G = state.grade, t, r, W = 7, H = 6, st, face, P; for (;;) {
+    var m = function () { return "move " + rnd(1, 4); }, u = function () { return pick(["turn right", "turn left"]); };
+    t = G === 4 ? pick([[m(), u(), m()].join("\n"), "repeat 2 times\n  " + m() + "\n  " + u(), [m(), u(), m(), u(), m()].join("\n")]) : G === 5 ? pick([[m(), u(), m(), u(), m()].join("\n"), "repeat 3 times\n  " + m() + "\n  " + u(), "repeat 2 times\n  " + m() + "\n  " + u() + "\n" + m()]) : pick(["repeat 2 times\n  " + m() + "\n  " + u() + "\n  " + m(), "repeat 3 times\n  " + m() + "\n  " + u() + "\n" + m(), "repeat 2 times\n  repeat 2 times\n    move " + rnd(1, 2) + "\n    turn right\n  " + m()]);
+    st = [rnd(0, W - 1), rnd(0, H - 1)]; face = rnd(0, 3); r = run(t, face); P = r.path.map(function (p) { return [p[0] + st[0], p[1] + st[1]]; }); if (P.every(function (p) { return p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < H; }) && (r.pos[0] || r.pos[1])) break; }
+  var end = P[P.length - 1], C = [end], k = 0; while (C.length < 4 && k++ < 500) { var z = [end[0] + rnd(-3, 3), end[1] + rnd(-2, 2)]; if (z[0] >= 0 && z[0] < W && z[1] >= 0 && z[1] < H && String(z) !== String(st) && !C.some(function (q) { return String(q) === String(z); })) C.push(z); }
+  C = shuffle(C); var s = "", i, j, U = 34, c = [st[0] * U + U / 2 + 2, st[1] * U + U / 2 + 2]; for (i = 0; i < W; i++) for (j = 0; j < H; j++) s += '<rect x="' + (2 + i * U) + '" y="' + (2 + j * U) + '" width="' + U + '" height="' + U + '" fill="#fff" stroke="#9aa7b2"/>';
+  C.forEach(function (q, i) { s += tx(q[0] * U + U / 2 + 2, q[1] * U + U / 2 + 8, "ABCD"[i], "middle", 18); }); s += '<path transform="translate(' + c[0] + " " + c[1] + ") rotate(" + face * 90 + ')" d="M-10 -10L13 0L-10 10Z" fill="#d9482b" stroke="' + INK + '" stroke-width="1.5"/>';
+  var ans = "ABCD"[C.indexOf(end)], box = el("div", {}); box.style.cssText = "display:flex;flex-wrap:wrap;gap:20px;align-items:center"; box.append(codeSvg(t), svgEl(s, W * U + 4, H * U + 4, "a grid with the robot at " + st.join(",") + " facing " + face + ". " + C.map(function (q, i) { return "ABCD"[i] + " " + q.join(","); }).join("; ")));
+  choiceGame(root, "robot", "Walk the robot", "The robot starts at the red arrow. It faces the way the arrow points.", [box], ["Where does the robot stop?"], ["A", "B", "C", "D"], ans, "Follow it with your finger. It stops at " + ans + ".");
+}
+
+// 5. Fix the code
+function gameFix(root) {
+  var G = state.grade, t = rnd(0, 2);
+  if (t === 0 || G === 4 && t === 1) { var a = rnd(2, 5), b = rnd(2, 6), d; do { d = rnd(2, 9); } while (d === a); return numberGame(root, "fix", "Change one number", "Multiply the two numbers to count the claps.", ["This makes " + a * b + " claps. You want " + d * b + " claps. Change the ", el("b", { text: "outside" }), " number, " + a + ", to what?"], [codeSvg("repeat " + a + " times\n  repeat " + b + " times\n    clap")], d * 1000, d + " × " + b + " = " + d * b + ".", NUMHINT); }
+  if (t === 1) { var n = 5 * rnd(2, 10), w = pick([["or more", "≥"], ["or higher", "≥"]]); return choiceGame(root, "fix", "Fix the if line", "What should happen when the score is exactly " + n + "?", [codeSvg("if score > " + n + "\n  say “You win!”")], ["You win with " + n + " points " + w[0] + ". Which if line is right?"], shuffle(["if score ≥ " + n, "if score > " + n, "if score < " + n, "if score = " + (n + 1)]), "if score ≥ " + n, "≥ means greater than or equal to, so " + n + " wins too."); }
+  var s = rnd(3, 8), k = rnd(3, 5), up = Math.random() < 0.5, e = rnd(2, 5), T = up ? s + (k + 1) * e : s + k * e + e, c = "x = " + s + "\nrepeat " + k + " times\n  x = x + " + e; numberGame(root, "fix", "Fix the loop", "How much is missing?", ["This code ends with x = " + (s + k * e) + ". You want x = " + T + ". How many times should it repeat?"], [codeSvg(c)], (k + 1) * 1000, s + " + " + (k + 1) + " × " + e + " = " + T + ", so repeat " + (k + 1) + " times.", NUMHINT);
+}
+
+// 6. Shorter code and flowcharts
+function gameShort(root) {
+  var G = state.grade;
+  if (G < 6 || Math.random() < 0.4) { var P = pick([["clap", "stomp"], ["move 1", "turn right"], ["say “A”", "say “B”"], ["jump", "wave"]]), n = rnd(2, 4), L = [], i, two = Math.random() < 0.5; for (i = 0; i < n; i++) { L.push(P[0]); if (two) L.push(P[0]); L.push(P[1]); } var u = (two ? P[0] + ", " : "") + P[0] + ", " + P[1], r = "repeat " + n + " times: " + u;
+    return choiceGame(root, "short", "Make it shorter", "Find the part that repeats. How many times?", [codeSvg(L.join("\n"))], ["Which code does the same thing?"], uniq(r, ["repeat " + (n + 1) + " times: " + u, "repeat " + n + " times: " + P[1] + ", " + P[0], "repeat " + L.length + " times: " + u, "repeat " + n + " times: " + (two ? "" : P[0] + ", ") + P[0] + ", " + P[1]]), r, "The part “" + u + "” comes " + n + " times."); }
+  var dbl = Math.random() < 0.5, a = rnd(2, 6), k = dbl ? 2 : rnd(3, 9), lim = dbl ? pick([20, 30, 50, 100]) : 5 * rnd(4, 8), x = a, c = 0, seq = [a]; do { x = dbl ? x * 2 : x + k; c++; seq.push(x); } while (x <= lim);
+  function A(x1, y1, x2, y2, tip) { return '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + tip + '" fill="none" stroke="' + INK + '" stroke-width="2"/>'; } function R(y, t, f, rx) { return '<rect x="55" y="' + y + '" width="170" height="32" rx="' + rx + '" fill="' + f + '" stroke="' + INK + '" stroke-width="1.8"/>' + tx(140, y + 22, t, "middle", 16); } var dn = "m-5 -7l5 7l5 -7";
+  var s = R(3, "Start: n = " + a, "#cdeadb", 16) + A(140, 35, 140, 56, dn) + R(57, "n = n " + (dbl ? "× 2" : "+ " + k), "#cfe0f8", 3) + A(140, 89, 140, 108, dn) + '<path d="M140 109L225 142L140 175L55 142Z" fill="#dccff5" stroke="' + INK + '" stroke-width="1.8"/>' + tx(140, 148, "n &gt; " + lim + "?", "middle", 16) + A(140, 175, 140, 198, dn) + tx(150, 192, "Yes", "start", 14) + R(199, "Stop", "#f9d2c8", 16) + '<path d="M225 142H262V73H228m7 -5l-7 5l7 5" fill="none" stroke="' + INK + '" stroke-width="2"/>' + tx(230, 135, "No", "start", 14);
+  var q = Math.random() < 0.65, f = svgEl(s, 275, 234, "a flowchart. n starts at " + a + ", then n " + (dbl ? "times 2" : "plus " + k) + ", stops when n is greater than " + lim);
+  numberGame(root, "short", "Follow the flowchart", "Write n every time you go through the box. The diamond is a question.", [q ? "What is n when it stops?" : "How many times does n change?"], [f], (q ? x : c) * 1000, "n goes " + seq.join(" → ") + ".", NUMHINT);
+}
+var DRAW = { run: gameRun, loops: gameLoops, choose: gameChoose, robot: gameRobot, fix: gameFix, short: gameShort };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>
