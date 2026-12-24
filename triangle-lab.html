@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triangle Lab</title>
+<meta name="claude:search" content="Angle, triangle and congruence practice games for Grades 4, 5 and 6. Pick a grade and a game, answer, and get instant feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Same notebook world as the other labs. */
+  --paper: #fbfcf8; --grid: #e4ebe4; --ink: #1d2a33; --muted: #5d6b73; --line: #c9d3cc;
+  --accent: #1f4e8c; --good: #1f7a46; --bad: #c0392b;
+  --mean: #d9482b; --median: #2f6fd6; --mode: #7b45c9; --range: #1f8a5b; --sun: #f2b705;
+  --display: "Bricolage Grotesque", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", Verdana, system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.45; }
+header { padding: 18px 20px 6px; max-width: 1040px; margin: 0 auto; display: grid; gap: 12px; }
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 5vw, 42px); margin: 0; letter-spacing: -0.02em; }
+h1 svg { vertical-align: -6px; margin-right: 8px; }
+.sub { color: var(--muted); font-size: 15px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.grades, .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pill { border: 2px solid var(--ink); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 700; }
+.pill[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tab { border: 0; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 8px; font-weight: 700; border-bottom: 3px solid transparent; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); background: #fff; }
+main { max-width: 1040px; margin: 0 auto; padding: 8px 20px 40px; }
+.panel { background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 20px; box-shadow: 6px 6px 0 var(--grid); display: grid; gap: 14px; }
+.panel h2 { font-family: var(--display); font-weight: 800; font-size: 26px; margin: 0; }
+.howto { color: var(--muted); margin: 0; max-width: 68ch; }
+.prompt { font-size: 20px; margin: 0; }
+.prompt b { font-family: var(--display); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; }
+.btn.ghost { background: #fff; color: var(--ink); }
+.score { margin-left: auto; font-weight: 700; color: var(--muted); }
+.score b { color: var(--ink); font-family: var(--display); font-size: 20px; }
+.feedback { min-height: 28px; font-size: 18px; border-left: 5px solid transparent; padding: 6px 12px; border-radius: 4px; }
+.feedback.good { border-color: var(--good); background: #e8f4ec; }
+.feedback.bad { border-color: var(--bad); background: #fbeceb; }
+.feedback.info { border-color: var(--accent); background: #eaf0f8; }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.choice { border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 10px 18px; font-family: var(--display); font-weight: 800; font-size: 21px; min-width: 110px; }
+.choice.right { background: #e3f3e8; border-color: var(--good); }
+.choice.wrong { background: #fbe3e1; border-color: var(--bad); }
+.ans { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.ans input { width: 130px; font: inherit; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; text-align: right; }
+.data { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.val { min-width: 60px; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-family: var(--display); font-weight: 800; font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.card { border: 2px dashed var(--accent); border-radius: 14px; padding: 14px 18px; font-size: 21px; background: #f7faff; max-width: 70ch; }
+.tag { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #fff; }
+footer { max-width: 1040px; margin: 0 auto; padding: 0 20px 30px; color: var(--muted); font-size: 14px; }
+@media (max-width: 520px) { .choice { font-size: 18px; min-width: 90px; } .val { font-size: 22px; min-width: 50px; } }
+</style>
+<style>
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin: 0 2px; }
+.frac .n { padding: 0 3px 2px; border-bottom: 2.5px solid currentColor; }
+.frac .d { padding: 2px 3px 0; }
+.mixed { display: inline-flex; align-items: center; gap: 2px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 30px; }
+.choice .frac, .choice .mixed { font-size: 22px; }
+.pair { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.eq { font-family: var(--display); font-weight: 800; font-size: 30px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.eq input { width: 70px; font: inherit; font-size: 26px; border: 2px solid var(--ink); border-radius: 10px; padding: 4px 6px; text-align: center; }
+svg.nl { width: 100%; max-width: 720px; height: auto; display: block; }
+</style>
+<body>
+<style>.digits{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:2px}.digits .hl{color:#d9482b;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}.seq{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:var(--display);font-weight:800;font-size:26px}.seq span{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:#fff}</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34L36 34L13 6Z" fill="#cfe0f8" stroke="#1d2a33" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 34A9 9 0 0 1 30 27" fill="none" stroke="#d9482b" stroke-width="2.4"/></svg>Triangle Lab</h1>
+    <span class="sub">B23 Classifying triangles · Math carousel station</span>
+  </div>
+  <div class="bar">
+    <div class="grades" role="group" aria-label="Grade">
+      <button class="pill" data-grade="4" id="g4">Grade 4</button>
+      <button class="pill" data-grade="5" id="g5">Grade 5</button>
+      <button class="pill" data-grade="6" id="g6">Grade 6</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button class="tab" role="tab" data-game="angle" id="t-angle">Name the angle</button>
+      <button class="tab" role="tab" data-game="sides" id="t-sides">Sides</button>
+      <button class="tab" role="tab" data-game="names" id="t-names">Name the triangle</button>
+      <button class="tab" role="tab" data-game="sort" id="t-sort">Sort</button>
+      <button class="tab" role="tab" data-game="missing" id="t-missing">Missing angle</button>
+      <button class="tab" role="tab" data-game="match" id="t-match">Do they match?</button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<footer>Tip for teachers: each game and grade has its own link, like #g5-names. Pick a grade and game, then copy the address.</footer>
+<script>
+(function () {
+"use strict";
+var GAMES = ["angle", "sides", "names", "sort", "missing", "match"];
+var state = { grade: 5, game: "grid", score: {} };
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  for (var k in attrs || {}) { if (k === "text") e.textContent = attrs[k]; else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function F(n, d) { return el("span", { class: "frac", "aria-label": n + " over " + d }, [el("span", { class: "n", text: String(n) }), el("span", { class: "d", text: String(d) })]); }
+// Numbers are whole thousandths so nothing drifts. dec(t, p) shows t thousandths with p decimal places.
+function dec(t, p) { var s = String(Math.abs(t)); while (s.length < 4) s = "0" + s; var w = s.slice(0, -3), f = s.slice(-3).slice(0, p); return (t < 0 ? "-" : "") + w + (p ? "." + f : ""); }
+function readT(s) { s = String(s).replace(/[\s$\u00a0]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); if (!/^\d*\.?\d+$/.test(s) && !/^\d+\.$/.test(s)) return null; return Math.round(parseFloat(s) * 1000); }
+function bump(game) { var k = state.grade + game; state.score[k] = (state.score[k] || 0) + 1; var b = document.querySelector(".score b"); if (b) b.textContent = String(state.score[k]); }
+function scoreEl(game) { return el("span", { class: "score" }, ["Correct: ", el("b", { text: String(state.score[state.grade + game] || 0) })]); }
+function fb(box, kind, msg) { box.className = "feedback " + kind; box.textContent = msg; }
+function feedbackBox() { return el("div", { class: "feedback", "aria-live": "polite" }); }
+function row() { return el("div", { class: "row" }, Array.prototype.slice.call(arguments)); }
+function nextBtn() { return el("button", { class: "btn ghost", text: "Next one", onclick: render }); }
+function numberGame(root, game, title, howto, prompt, extra, ans, explain, hint) {
+  var box = feedbackBox(), done = false, inp = el("input", { type: "text", id: "ans", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", style: "width:140px" });
+  function check() { if (done) return; var v = readT(inp.value); if (v === null) { fb(box, "info", hint || "Type a number."); return; } done = true; var ok = v === ans; if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); }
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), row(el("label", { class: "ans", for: "ans" }, [inp]), el("button", { class: "btn", text: "Check", onclick: check }), nextBtn(), scoreEl(game)), box]));
+}
+function choiceGame(root, game, title, howto, extra, prompt, opts, right, explain) {
+  var box = feedbackBox(), done = false, wrap = el("div", { class: "choices" });
+  opts.forEach(function (o) { var b = el("button", { class: "choice", text: o, onclick: function () {
+    if (done) return; done = true; var ok = o === right; b.classList.add(ok ? "right" : "wrong");
+    if (!ok) wrap.querySelectorAll(".choice").forEach(function (x) { if (x.textContent === right) x.classList.add("right"); });
+    if (ok) bump(game); fb(box, ok ? "good" : "bad", (ok ? "Correct! " : "Not quite. ") + explain); } }); wrap.appendChild(b); });
+  root.append.apply(root, [el("h2", { text: title }), el("p", { class: "howto", text: howto })].concat(extra || []).concat([el("p", { class: "prompt" }, prompt), wrap, row(nextBtn(), scoreEl(game)), box]));
+}
+
+function places(t) { return t % 1000 === 0 ? 0 : t % 100 === 0 ? 1 : t % 10 === 0 ? 2 : 3; }
+function show(t) { return dec(t, places(t)); }
+function svgEl(html, w, h, label) { var d = el("div", { class: "figure" }); d.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + label + '" style="max-width:100%;height:auto;display:block">' + html + "</svg>"; return d; }
+var NUMHINT = "Type a number, like 12.", F = 'font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-weight="700"', INK = "#1d2a33";
+function uniq(right, wrong) { var out = [right]; shuffle(wrong).forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); }); return shuffle(out); }
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function tx(x, y, t, a, s) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (a || "middle") + '" ' + F + ' font-size="' + (s || 15) + '" fill="' + INK + '">' + t + "</text>"; }
+function pg(p, f) { return '<polygon points="' + p.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ") + '" fill="' + (f || "#eaf1fb") + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>'; }
+function mx(a) { return Math.max.apply(null, a); }
+
+
+// Triangles and angles. Points are drawn from real measurements.
+var R = Math.PI / 180;
+function turn(P, d, f) { var c = Math.cos(d * R), s = Math.sin(d * R); P = P.map(function (p) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }); return f ? P.map(function (p) { return [-p[0], p[1]]; }).reverse() : P; }
+function triA(A, B) { var b = Math.sin(B * R) / Math.sin((A + B) * R); return [[0, 0], [1, 0], [b * Math.cos(A * R), b * Math.sin(A * R)]]; }
+function triS(a, b, c) { var x = (a * a + c * c - b * b) / (2 * a); return [[0, 0], [a, 0], [x, Math.sqrt(c * c - x * x)]]; }
+function rng(P, k) { var v = P.map(function (p) { return p[k]; }); return [Math.min.apply(null, v), Math.max.apply(null, v)]; }
+function place(P, W, H, x0, y0, k) { var X = rng(P, 0), Y = rng(P, 1); k = k || Math.min(W / (X[1] - X[0]), H / (Y[1] - Y[0])); return P.map(function (p) { return [(p[0] - X[0]) * k + x0, (Y[1] - p[1]) * k + y0]; }); }
+function shape(P, ang, sides, label) {
+  var pad = sides ? 46 : 12, Q = place(P, 230, 130, pad, sides ? 26 : 12), n = Q.length, s = pg(Q), cx = 0, cy = 0; Q.forEach(function (q) { cx += q[0] / n; cy += q[1] / n; });
+  Q.forEach(function (p, i) {
+    var a = Q[(i + n - 1) % n], b = Q[(i + 1) % n], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), u = [(a[0] - p[0]) / la, (a[1] - p[1]) / la], v = [(b[0] - p[0]) / lb, (b[1] - p[1]) / lb], an = Math.acos(u[0] * v[0] + u[1] * v[1]);
+    if (ang && ang[i] !== null) { var m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(m[0], m[1]), d = Math.max(27, Math.min(66, 19 / Math.sin(an / 2)));
+      if (ang[i] === 90) s += '<path d="M' + (p[0] + u[0] * 10) + " " + (p[1] + u[1] * 10) + "l" + v[0] * 10 + " " + v[1] * 10 + "l" + -u[0] * 10 + " " + -u[1] * 10 + '" fill="none" stroke="' + INK + '" stroke-width="1.2"/>';
+      s += tx(p[0] + m[0] / l * d, p[1] + m[1] / l * d + 5, ang[i] === "?" ? "?" : ang[i] + "°"); }
+    if (sides) { var x = (p[0] + b[0]) / 2, y = (p[1] + b[1]) / 2, nx = -(b[1] - p[1]) / lb, ny = (b[0] - p[0]) / lb; if ((x - cx) * nx + (y - cy) * ny < 0) { nx = -nx; ny = -ny; } s += tx(x + nx * (15 + Math.abs(nx) * 10), y + ny * 15 + 5, sides[i] + " cm"); }
+  });
+  return svgEl(s, rng(Q, 0)[1] + pad, rng(Q, 1)[1] + (sides ? 30 : 12), label);
+}
+function angName(d) { return d === 180 ? "straight" : d === 90 ? "right" : d < 90 ? "acute" : "obtuse"; }
+function byAngles(v) { return angName(Math.max.apply(null, v)); }
+function bySides(v) { return v[0] === v[1] && v[1] === v[2] ? "equilateral" : v[0] === v[1] || v[1] === v[2] || v[0] === v[2] ? "isosceles" : "scalene"; }
+function angles() { var t = rnd(0, 6), a, b;
+  if (t === 0) return [60, 60, 60]; if (t === 1) return [45, 45, 90];
+  if (t === 2) { a = 5 * rnd(5, 15); return shuffle([a, a, 180 - 2 * a]); }
+  if (t === 3) { a = 5 * rnd(4, 8); return shuffle([a, 90 - a, 90]); }
+  if (t === 4) { a = 5 * rnd(20, 26); b = 5 * rnd(4, 7); return shuffle([a, b, 180 - a - b]); }
+  do { a = 5 * rnd(8, 16); b = 5 * rnd(8, 16); } while (a === b || a + b <= 90 || 180 - a - b === a || 180 - a - b === b); return [a, b, 180 - a - b]; }
+
+// 1. Name the angle
+function gameAngle(root) {
+  var d = pick([rnd(4, 14) * 5, 90, rnd(22, 33) * 5, rnd(4, 14) * 5, 90, rnd(22, 33) * 5, 180]), r = pick([0, 15, 30, -20, 50]); if (d === 180) r = pick([0, 15]);
+  var P = [[Math.cos(r * R) * 100, Math.sin(r * R) * 100], [0, 0], [Math.cos((r + d) * R) * 100, Math.sin((r + d) * R) * 100]], X = rng(P, 0), Y = rng(P, 1), Q = P.map(function (p) { return [p[0] - X[0] + 14, Y[1] - p[1] + 30]; }), c = Q[1];
+  function at(a) { return (c[0] + Math.cos(a * R) * 24).toFixed(1) + " " + (c[1] - Math.sin(a * R) * 24).toFixed(1); }
+  var s = '<path d="M' + Q[0].join(" ") + "L" + c.join(" ") + "L" + Q[2].join(" ") + '" fill="none" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M' + at(r) + "A24 24 0 0 0 " + at(r + d) + '" fill="none" stroke="#2f6fd6" stroke-width="2.6"/>';
+  var n = angName(d), why = { acute: "It is smaller than a square corner.", right: "It is a square corner, 90°.", obtuse: "It is bigger than a square corner, but not a straight line.", straight: "It is a straight line, 180°." }[n];
+  choiceGame(root, "angle", "Name the angle", "Compare it with the corner of a piece of paper.", [svgEl(s, X[1] - X[0] + 28, Y[1] - Y[0] + 44, "an angle of " + d + " degrees")], ["What kind of angle is it?"], ["acute", "right", "obtuse", "straight"], n, why);
+}
+
+// 2. Name it by its sides
+function gameSides(root) {
+  var a, b, c, t = rnd(0, 2); do { a = rnd(3, 11); b = t === 0 ? a : rnd(3, 11); c = t < 2 ? (t === 0 ? a : b) : rnd(3, 11); } while (a + b <= c + 1 || a + c <= b + 1 || b + c <= a + 1);
+  var v = shuffle([a, b, c]), n = bySides(v), k = { equilateral: 3, isosceles: 2, scalene: 0 }[n], pic = [shape(triS(v[0], v[1], v[2]), null, v, "a triangle with sides " + v.join(", ") + " cm")], why = (k === 3 ? "All 3 sides are equal" : k === 2 ? "2 sides are equal" : "No sides are equal") + (state.grade === 4 ? "." : ", so it is " + n + ".");
+  if (state.grade === 4) return choiceGame(root, "sides", "Equal sides", "Compare the numbers on the sides.", pic, ["How many sides are equal?"], ["0", "2", "3"], String(k), why);
+  choiceGame(root, "sides", "Name it by its sides", "Compare the numbers on the sides.", pic, ["What is the best name for this triangle?"], ["equilateral", "isosceles", "scalene"], n, why);
+}
+
+// 3. Name it by its angles
+function gameNames(root) {
+  var v = angles(), G = state.grade, m = Math.max.apply(null, v), pic = [shape(triA(v[0], v[1]), v, null, "a triangle with angles " + v.join(", ") + " degrees")];
+  if (G === 4) return choiceGame(root, "names", "The biggest angle", "Find the biggest angle. Is it smaller than 90°, equal to 90° or bigger than 90°?", pic, ["What kind of angle is the biggest one?"], ["acute", "right", "obtuse"], angName(m), "The biggest angle is " + m + "°, so it is " + angName(m) + ".");
+  var s = bySides(v), r = s + " and " + byAngles(v), w = []; ["equilateral", "isosceles", "scalene"].forEach(function (x) { ["acute", "right", "obtuse"].forEach(function (y) { w.push(x + " and " + y); }); });
+  choiceGame(root, "names", "Give it two names", "Equal angles are across from equal sides. Then look at the biggest angle.", pic, ["What are the best two names for this triangle?"], uniq(r, w), r, (s === "scalene" ? "No angles are equal, so no sides are equal." : s === "isosceles" ? "2 angles are equal, so 2 sides are equal." : "All angles are equal, so all sides are equal.") + " The biggest angle is " + m + "°.");
+}
+
+// 4. Sort shapes
+var SH = [["a rectangle", [[0, 0], [4, 0], [4, 2.2], [0, 2.2]], 4, 2], ["a square", [[0, 0], [2, 0], [2, 2], [0, 2]], 4, 2], ["a parallelogram", [[0, 0], [4, 0], [5.2, 2.1], [1.2, 2.1]], 0, 2], ["a trapezoid with a square corner", [[0, 0], [4, 0], [2.6, 2.2], [0, 2.2]], 2, 1], ["a trapezoid", [[0, 0], [4.4, 0], [3.3, 2], [1.1, 2]], 0, 1], ["a right triangle", [[0, 0], [3.6, 0], [0, 2.3]], 1, 0], ["a triangle with acute angles", [[0, 0], [3, 0], [1.4, 2.6]], 0, 0], ["a kite", [[0, 0], [2, -1.3], [5, 0], [2, 1.3]], 0, 0]];
+function gameSort(root) {
+  if (state.grade === 4) { var h = pick(SH), par = Math.random() < 0.5, k = par ? h[3] : h[2];
+    return numberGame(root, "sort", par ? "Parallel sides" : "Square corners", par ? "Parallel sides stay the same distance apart. They never meet." : "Turn the corner of a paper to check each corner.", [par ? "How many pairs of parallel sides does it have?" : "How many right angles does it have?"], [shape(turn(h[1], pick([0, 0, 90, 20])), null, null, h[0])], k * 1000, "This is " + h[0] + ". It has " + (par ? k + (k === 1 ? " pair" : " pairs") + " of parallel sides." : k + (k === 1 ? " right angle." : " right angles.")), NUMHINT); }
+  var A = pick(["Right", "Obtuse", "Acute"]), B = pick(["Isosceles", "Scalene"]), v = angles(), x = byAngles(v) === A.toLowerCase(), y = B === "Scalene" ? bySides(v) === "scalene" : bySides(v) !== "scalene", n = x && y ? 2 : x ? 1 : y ? 3 : 4;
+  var s = '<rect x="2" y="2" width="316" height="186" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="1.7"/><circle cx="118" cy="110" r="64" fill="#2f6fd6" fill-opacity=".25" stroke="' + INK + '" stroke-width="1.7"/><circle cx="202" cy="110" r="64" fill="#d99a00" fill-opacity=".25" stroke="' + INK + '" stroke-width="1.7"/>' + tx(96, 32, A) + tx(224, 32, B) + tx(88, 116, "1", "middle", 20) + tx(160, 116, "2", "middle", 20) + tx(232, 116, "3", "middle", 20) + tx(296, 174, "4", "middle", 20);
+  choiceGame(root, "sort", "Where does it go?", "Check one circle at a time.", [svgEl(s, 320, 190, "a Venn diagram with circles " + A + " and " + B)], ["A triangle has angles of ", el("b", { text: v[0] + "°, " + v[1] + "° and " + v[2] + "°" }), ". Which part does it go in?"], ["1", "2", "3", "4"], String(n), "It is " + byAngles(v) + " and " + bySides(v) + (bySides(v) === "equilateral" ? " (so it is isosceles too)" : "") + ". " + (n === 2 ? "Both circles fit." : n === 4 ? "No circle fits." : "Only " + (n === 1 ? A : B) + " fits."));
+}
+
+// 5. Find the missing angle
+function gameMissing(root) {
+  var G = state.grade, a, b, c;
+  if (G === 4) { a = 5 * rnd(3, 15); b = 90 - a; c = [30, 150];
+    var e = [c[0] + Math.cos(a * R) * 125, c[1] - Math.sin(a * R) * 125], md = a / 2 * R, mu = (a + b / 2) * R, s4 = '<path d="M30 15V150H165" fill="none" stroke="' + INK + '" stroke-width="3"/><path d="M30 150L' + e[0].toFixed(1) + " " + e[1].toFixed(1) + '" stroke="' + INK + '" stroke-width="2.4"/>' + tx(30 + Math.cos(md) * 92, 156 - Math.sin(md) * 92, a + "°") + tx(30 + Math.cos(mu) * 92, 156 - Math.sin(mu) * 92, "?");
+    return numberGame(root, "missing", "Split a right angle", "A right angle is 90°.", ["The two angles make a right angle. How many degrees is the missing one?"], [svgEl(s4, 185, 160, "a right angle split into " + a + " degrees and a missing angle")], b * 1000, "90 − " + a + " = " + b + "°.", NUMHINT); }
+  if (G === 5 && Math.random() < 0.5) { a = 5 * rnd(5, 31); b = 180 - a; var f = [130 + Math.cos(a * R) * 105, 125 - Math.sin(a * R) * 105], p = a / 2 * R, q = (a + b / 2) * R, s5 = '<path d="M10 125H250" stroke="' + INK + '" stroke-width="3"/><path d="M130 125L' + f[0].toFixed(1) + " " + f[1].toFixed(1) + '" stroke="' + INK + '" stroke-width="2.4"/>' + tx(130 + Math.cos(p) * 70, 121 - Math.sin(p) * 52, a + "°") + tx(130 + Math.cos(q) * 70, 121 - Math.sin(q) * 52, "?");
+    return numberGame(root, "missing", "On a straight line", "Angles on a straight line add to 180°.", ["How many degrees is the missing angle?"], [svgEl(s5, 260, 140, "a straight line split into " + a + " degrees and a missing angle")], b * 1000, "180 − " + a + " = " + b + "°.", NUMHINT); }
+  if (G === 6 && Math.random() < 0.45) { var A, B, C, D, Q, d = 0.62; do { A = 5 * rnd(12, 25); B = 5 * rnd(12, 25); D = 5 * rnd(12, 25); C = 360 - A - B - D; Q = null; if (C < 55 || C > 130) continue;
+      var h = [d * Math.cos(A * R), d * Math.sin(A * R)], t = (A + D - 180) * R, E = [Math.cos(t), Math.sin(t)], g = [-Math.cos(B * R), Math.sin(B * R)], den = E[0] * g[1] - E[1] * g[0], u = ((1 - h[0]) * g[1] + h[1] * g[0]) / den, w = (h[0] + u * E[0] - 1) / g[0]; if (Math.abs(g[0]) < 0.01) w = (h[1] + u * E[1]) / g[1]; if (u > 0.35 && u < 1.6 && w > 0.3 && w < 1.4) Q = [[0, 0], [1, 0], [h[0] + u * E[0], h[1] + u * E[1]], h]; } while (!Q);
+    var L = [A, B, C, D], j = rnd(0, 3), S = L.slice(), M = L[j]; S[j] = "?"; L.splice(j, 1);
+    return numberGame(root, "missing", "Four angles", "The angles of a quadrilateral add to 360°.", ["How many degrees is the missing angle?"], [shape(Q, S, null, "a quadrilateral with angles " + L.join(", ") + " degrees and a missing angle")], M * 1000, L.join(" + ") + " = " + (360 - M) + ", and 360 − " + (360 - M) + " = " + M + "°.", NUMHINT); }
+  var v = angles(), i = rnd(0, 2), z = v.slice(), o = v.slice(); z[i] = "?"; o.splice(i, 1);
+  numberGame(root, "missing", "Three angles", "The angles of a triangle add to 180°.", ["How many degrees is the missing angle?"], [shape(triA(v[0], v[1]), z, null, "a triangle with angles " + o.join(", ") + " degrees and a missing angle")], v[i] * 1000, o[0] + " + " + o[1] + " = " + (o[0] + o[1]) + ", and 180 − " + (o[0] + o[1]) + " = " + v[i] + "°.", NUMHINT);
+}
+
+// 6. Congruent or not?
+function gameMatch(root) {
+  var a, b, c; do { a = rnd(4, 9); b = rnd(4, 9); c = rnd(4, 9); } while (a + b < c + 2 || a + c < b + 2 || b + c < a + 2);
+  var t = rnd(0, 2), P = triS(a, b, c), T = [a, b, c], N = T.slice(), k = 1;
+  if (t === 1) k = 0.6; if (t === 2) { var S = [a + 4, b, c].sort(function (x, y) { return x - y; }); if (S[0] + S[1] < S[2] + 1) { S = [a, b + 3, c + 3]; } N = S; }
+  var q = turn(triS(N[0], N[1], N[2]).map(function (p) { return [p[0] * k, p[1] * k]; }), pick([0, 40, 90, 150, 200]), Math.random() < 0.5), u = Math.min(130 / Math.max(rng(P, 0)[1] - rng(P, 0)[0], rng(q, 0)[1] - rng(q, 0)[0]), 130 / Math.max(rng(P, 1)[1] - rng(P, 1)[0], rng(q, 1)[1] - rng(q, 1)[0]));
+  var X = place(P, 0, 0, 10, 10, u), Y = place(q, 0, 0, rng(X, 0)[1] + 40, 10, u), names = ["congruent", "same shape, different size", "different shape"];
+  function fmt(v) { return v.map(function (x) { return String(Math.round(x * k * 10) / 10); }).join(", "); }
+  choiceGame(root, "match", "Do they match?", "Turn it or flip it in your mind.", [svgEl(pg(X) + pg(Y, "#fdf1eb"), rng(Y, 0)[1] + 10, Math.max(rng(X, 1)[1], rng(Y, 1)[1]) + 10, "a triangle with sides " + T.join(", ") + " and a triangle with sides " + (k === 1 ? N.join(", ") : fmt(N)))], ["The first triangle has sides of " + T.join(", ") + " cm. The second one has sides of " + (k === 1 ? N : fmt(N).split(", ")).slice().sort(function (x, y) { return x - y; }).join(", ") + " cm."], names, names[t], ["All 3 sides match, so they are congruent.", "Every side is smaller by the same number of times. The shape is the same, but the size is not.", "The sides do not match."][t]);
+}
+var DRAW = { angle: gameAngle, sides: gameSides, names: gameNames, sort: gameSort, missing: gameMissing, match: gameMatch };
+var main = document.getElementById("main");
+function render() {
+  document.querySelectorAll("[data-grade]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.grade === state.grade)); });
+  document.querySelectorAll("[data-game]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.game === state.game)); });
+  main.innerHTML = "";
+  var panel = el("section", { class: "panel", role: "tabpanel", "aria-labelledby": "t-" + state.game });
+  main.appendChild(panel); DRAW[state.game](panel);
+  var h = "g" + state.grade + "-" + state.game;
+  if (location.hash.slice(1) !== h) { try { history.replaceState(null, "", "#" + h); } catch (e) { location.hash = h; } }
+}
+function fromHash() { var m = /^#g([456])-([a-z]+)$/.exec(location.hash); if (m && GAMES.indexOf(m[2]) !== -1) { state.grade = +m[1]; state.game = m[2]; return true; } return false; }
+document.querySelectorAll("[data-grade]").forEach(function (b) { b.addEventListener("click", function () { state.grade = +b.dataset.grade; render(); }); });
+document.querySelectorAll("[data-game]").forEach(function (b) { b.addEventListener("click", function () { state.game = b.dataset.game; render(); }); });
+window.addEventListener("hashchange", function () { if (fromHash()) render(); });
+fromHash(); render();
+})();
+</script>
+</body>
+</html>
